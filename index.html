@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cybersecurity Skills Training — Interactive Course</title>
+<style>
+  :root{
+    --navy:#1E3A5F; --blue:#2E75B6; --red:#C0392B; --green:#1A6B3C;
+    --purp:#4A148C; --gold:#7B4A00; --bg:#F4F7FB; --card:#ffffff;
+    --line:#E1E8F0;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1b2430;}
+  #app{display:flex;min-height:100vh;}
+  #sidebar{width:280px;background:linear-gradient(180deg,var(--navy),#142840);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0;}
+  #sidebar h1{font-size:17px;line-height:1.3;margin:0 0 4px;}
+  #sidebar .sub{font-size:12px;opacity:.75;margin-bottom:18px;}
+  .modbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid transparent;color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:13.5px;transition:.15s;}
+  .modbtn:hover{background:rgba(255,255,255,.14);}
+  .modbtn.active{background:#fff;color:var(--navy);font-weight:700;}
+  .modbtn .num{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+  .modbtn.active .num{background:var(--navy);color:#fff;}
+  .modbtn.done .num{background:var(--green);}
+  .modbtn .check{margin-left:auto;font-size:13px;opacity:.9;}
+  .subnav{margin:-2px 0 12px 12px;padding:4px 0 4px 12px;border-left:2px solid rgba(255,255,255,.18);}
+  .subBtn{display:block;width:100%;text-align:left;background:none;border:none;color:rgba(255,255,255,.72);padding:7px 9px;border-radius:6px;margin-bottom:2px;cursor:pointer;font-size:12px;font-weight:600;line-height:1.3;transition:.15s;}
+  .subBtn:hover{background:rgba(255,255,255,.1);color:#fff;}
+  .subBtn.active{background:#fff;color:var(--navy);font-weight:800;}
+  .subBtn.special{color:#FFD27A;}
+  .subBtn.special.active{background:var(--gold);color:#fff;}
+  #overallProgress{margin-top:16px;font-size:12px;opacity:.85;}
+  #overallBarWrap{background:rgba(255,255,255,.15);border-radius:6px;height:8px;margin-top:6px;overflow:hidden;}
+  #overallBar{height:100%;background:var(--gold);width:0%;transition:.3s;}
+  #content{flex:1;padding:36px 44px;max-width:880px;}
+  .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#88899a;margin-bottom:6px;}
+  .modtitle{font-size:24px;color:var(--navy);font-weight:800;margin:0 0 26px;border-bottom:3px solid var(--blue);padding-bottom:14px;}
+  h1.lh{font-size:21px;color:var(--navy);font-weight:800;border-bottom:3px solid var(--blue);padding-bottom:10px;margin-top:30px;}
+  h2.lh{font-size:16.5px;color:var(--blue);font-weight:800;margin-top:26px;}
+  h3.lh{font-size:13.5px;color:var(--navy);font-weight:800;margin-top:18px;}
+  p.lh{font-size:14.5px;line-height:1.65;margin:8px 0;}
+  ul.lh{margin:8px 0;padding-left:22px;}
+  ul.lh li{font-size:14.5px;line-height:1.6;margin-bottom:6px;}
+  .rule{border:none;border-top:2px solid var(--line);margin:26px 0;}
+  .box{border-radius:10px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.6;}
+  .box .lbl{font-weight:800;margin-right:4px;}
+  .box-info{background:#E8F0FB;color:var(--navy);}
+  .box-dyk{background:#E8F5E9;color:var(--green);} .box-dyk .body-text{color:#1b2430;}
+  .box-warn{background:#FDECEA;color:var(--red);} .box-warn .body-text{color:#1b2430;}
+  .box-story{background:#FFF8E1;color:var(--gold);font-style:italic;} .box-story .body-text{color:#3a3322;font-style:italic;}
+  .box-career{background:#EDE7F6;color:var(--purp);} .box-career .body-text{color:#1b2430;}
+  .box .body-text{display:inline;}
+  .career-tag{display:inline-block;background:var(--purp);color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:4px;}
+  /* quiz */
+  .quizCard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;}
+  .quizCard .qtext{font-weight:700;font-size:14.5px;margin-bottom:10px;}
+  .opt{display:block;width:100%;text-align:left;background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:7px;font-size:13.5px;cursor:pointer;transition:.12s;}
+  .opt:hover{background:#eef3fb;}
+  .opt.correct{background:#E6F4EA;border-color:var(--green);color:var(--green);font-weight:700;}
+  .opt.wrong{background:#FDECEA;border-color:var(--red);color:var(--red);font-weight:700;}
+  .opt[disabled]{cursor:default;}
+  .fb{font-size:13px;margin-top:6px;font-weight:700;}
+  .fb.ok{color:var(--green);} .fb.no{color:var(--red);}
+  #quizSection{margin-top:30px;}
+  #scoreBanner{display:none;background:linear-gradient(90deg,#1A6B3C,#2E9E5B);color:#fff;padding:14px 18px;border-radius:10px;font-weight:700;font-size:15px;margin:18px 0;text-align:center;}
+  /* game */
+  .gameBox{background:#FFF3E0;border:2px dashed #C98A1F;border-radius:12px;padding:16px 18px;margin-top:18px;}
+  .gameBox .glabel{color:var(--gold);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;}
+  .gameBox .gtitle{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+  .gameBox p.lh{margin-bottom:10px;}
+  .revealBtn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .revealBtn:hover{background:#142840;}
+  .solution{display:none;background:#EFEFEF;border-radius:8px;padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.6;}
+  .classifyCard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff;}
+  .classifyLabel{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+  .classifyBtns{display:flex;gap:8px;flex-wrap:wrap;}
+  .catBtn{background:#fff;border:1.5px solid var(--line);border-radius:7px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;}
+  .catBtn:hover:not(:disabled){border-color:var(--blue);}
+  .catBtn.correct{background:#E3F4E9;border-color:var(--green);color:var(--green);}
+  .catBtn.wrong{background:#FBEAE8;border-color:var(--red);color:var(--red);}
+  .catBtn:disabled{cursor:default;}
+  .orderList{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+  .orderRow{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;}
+  .orderRow.correct{border-color:var(--green);background:#E3F4E9;}
+  .orderRow.wrong{border-color:var(--red);background:#FBEAE8;}
+  .orderNum{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .orderText{flex:1;font-size:13.5px;}
+  .orderArrows{display:flex;gap:4px;}
+  .arrowBtn{background:#fff;border:1px solid var(--line);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:11px;}
+  .arrowBtn:disabled{opacity:.3;cursor:default;}
+  .decodeRow{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;}
+  .decodeInput{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;}
+  .decodeInput:focus{outline:none;border-color:var(--blue);}
+  .nextbar{margin-top:24px;padding-top:18px;border-top:2px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .navbtn{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .navbtn:hover{background:var(--navy);}
+  .navbtn.ghost{background:none;color:var(--blue);border:1px solid var(--blue);}
+  .navbtn:disabled{opacity:.4;cursor:default;}
+  .pageOf{font-size:12px;color:#88899a;font-weight:700;white-space:nowrap;}
+  .subtopicPage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;box-shadow:0 1px 4px rgba(20,40,80,.06);}
+  .subtopicPage > *:first-child{margin-top:0 !important;}
+  .matchGrid{display:flex;gap:18px;margin:16px 0;flex-wrap:wrap;}
+  .matchCol{flex:1;min-width:220px;display:flex;flex-direction:column;gap:9px;}
+  .matchBtn{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;font-size:13.5px;text-align:left;cursor:pointer;transition:.15s;font-family:inherit;}
+  .matchBtn:hover:not(:disabled){border-color:var(--gold);}
+  .matchBtn.selected{border-color:var(--gold);background:#FFF6E5;font-weight:700;}
+  .matchBtn.matched{background:#E3F4E9;border-color:var(--green);color:var(--green);font-weight:700;cursor:default;}
+  .matchBtn.wrong{border-color:var(--red);background:#FBEAE8;animation:shake .25s;}
+  .matchBtn:disabled{cursor:default;}
+  .matchProgress{font-size:12.5px;font-weight:700;color:#55607a;margin-top:4px;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+  @media (max-width:760px){#app{flex-direction:column;} #sidebar{width:100%;height:auto;position:relative;} #content{padding:24px 18px;} .subtopicPage{padding:18px 16px;}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>🛡️ Cybersecurity Skills Training</h1>
+    <div class="sub">For Canadian High School Students</div>
+    <div id="modlist"></div>
+    <div id="overallProgress">Course Progress: <span id="overallPct">0%</span>
+      <div id="overallBarWrap"><div id="overallBar"></div></div>
+    </div>
+  </aside>
+  <main id="content"></main>
+</div>
+<script>
+// ---------- content helpers ----------
+function h1(x){return {t:'h1',x};}
+function h2(x){return {t:'h2',x};}
+function h3(x){return {t:'h3',x};}
+function p(x){return {t:'p',x};}
+function ul(items){return {t:'ul',items};}
+function info(l,x){return {t:'box',v:'info',l,x};}
+function dyk(x){return {t:'box',v:'dyk',l:'Did You Know?',x};}
+function warn(x){return {t:'box',v:'warn',l:'Heads Up!',x};}
+function story(l,x){return {t:'box',v:'story',l,x};}
+function career(title,x){return {t:'box',v:'career',l:'Career Spotlight — '+title,x};}
+function rule(){return {t:'rule'};}
+
+// ---------- MODULE DATA ----------
+const MODULES = [
+{
+  num:1, title:"Hackers, Heroes, and You",
+  content:[
+    h1("It Started With a Hospital Going Dark"),
+    p("In October 2021, every computer system in Newfoundland and Labrador's health authority suddenly went offline. Thousands of medical appointments were cancelled. Patients needing cancer treatment, surgeries, and lab results were turned away. Staff had to go back to pen and paper. It was not a power failure. It was a cyberattack — and it became the worst in Canadian history at the time."),
+    p("The attackers did not need to break down any doors. They found a weakness in the network, crept in quietly, and then locked everything down from the inside. When the health authority noticed, it was already too late."),
+    p("This is what cybersecurity is really about — not just people in dark rooms typing code, but real decisions that affect real lives. The professionals who fight back are some of the most important people in Canada right now. And this course is your introduction to joining them."),
+    h2("So What Is Cybersecurity?"),
+    p("Cybersecurity is the practice of protecting computers, phones, networks, and the information on them from people who want to break, steal, or destroy it. It is digital defence — and sometimes digital offence too, when professionals legally attack systems to find weaknesses before criminals do."),
+    p("Think of it like this: if your city is protected by police officers, firefighters, and security guards, the internet needs its own version of all three. Cybersecurity professionals are those people."),
+    dyk("Cybercrime in Canada has been climbing for years. In 2018, police recorded 92 cybercrime incidents for every 100,000 people. By 2024, that number had more than doubled to 225 incidents per 100,000 people. It also cost real money — Canadian businesses spent $1.2 billion recovering from cyberattacks in 2023, twice as much as they spent just two years earlier in 2021. (Source: Statistics Canada)"),
+    h2("The 3 Big Ideas: The CIA Triad"),
+    p("Almost everything in cybersecurity comes back to three goals. Professionals call this the CIA Triad — not the spy agency, just a handy acronym:"),
+    ul([["Confidentiality: ","Keep private things private. Only the right people should see your messages, medical records, or banking details."],
+        ["Integrity: ","Keep information accurate. No one should be able to secretly change your grades, alter a prescription, or tamper with voting records."],
+        ["Availability: ","Keep things working. You should be able to access your accounts and files when you need them — attackers sometimes just try to shut everything down."]]),
+    p("When you hear about a cyberattack in the news, ask yourself: which of these three did it target? The Newfoundland health hack hit all three — patient data was potentially accessed (Confidentiality), systems were corrupted (Integrity), and hospitals could not function (Availability)."),
+    h2("The Two Sides: Attackers vs. Defenders"),
+    h3("Attackers (Threat Actors)"),
+    ul([["Cybercriminals: ","Motivated by money. They steal credit card numbers, run ransomware, and sell personal data."],
+        ["Nation-State Hackers: ","Government-sponsored attackers targeting other countries' infrastructure, military secrets, or elections."],
+        ["Hacktivists: ","Hackers with a political message, attacking organisations they disagree with."],
+        ["Insider Threats: ","Sometimes the danger comes from inside — a disgruntled employee or someone who accidentally clicks the wrong link."],
+        ["Script Kiddies: ","Beginners using pre-made hacking tools without really understanding them. Less skilled, but still cause real damage."]]),
+    h3("Defenders (That Could Be You)"),
+    p("For every type of attacker, there is a specialist defender working to stop them. The cybersecurity industry is enormous, well paid, and desperately short of people. Canada alone is projected to have over 25,000 unfilled cybersecurity positions in the mid-2020s."),
+    h2("Meet the Career Paths"),
+    career("Ethical Hacker (Penetration Tester)","Gets paid to legally break into systems and find weaknesses before criminals do. Often works as a contractor, visiting different companies to test their defences."),
+    career("Security Analyst","Watches over networks like a digital security guard, spotting suspicious activity in real time. The most common entry-level role in the field."),
+    career("Digital Forensics Investigator","A detective for digital crimes — examines devices after an attack to figure out what happened and who did it. Works with law enforcement and legal teams."),
+    career("Security Awareness Trainer","Teaches employees and students how to recognise and avoid attacks. Great for people who love explaining things."),
+    career("Incident Responder","The emergency responder of cybersecurity. When an attack is happening right now, they contain the damage, investigate the breach, and get systems back online."),
+    story("Real Story — The Desjardins Breach:","In 2019, a rogue employee at Desjardins — one of Canada's largest financial institutions — stole the personal information of 4.2 million members and shared it with outside parties. Names, addresses, birthdates, social insurance numbers, email addresses, and banking habits. All gone. It took months to discover and years to fully address. This is why 'insider threat' is one of the most serious concerns in the industry."),
+    h2("Why Should You Care? (You Are Already a Target)"),
+    p("You might think: I'm a student. I don't have money or secrets worth stealing. But you have more than you think:"),
+    ul([["",""+"Your email account is the master key to everything else — social media, gaming accounts, streaming, school portals."],
+        ["","Your gaming accounts with rare skins or high rankings are regularly stolen and sold online."],
+        ["","Your personal details can be used to scam your parents, friends, or teachers by impersonating you."],
+        ["","Your social insurance number (SIN), when you get one, is worth thousands of dollars to identity thieves."]]),
+    warn("Teenagers are disproportionately targeted by online scams. The Canadian Anti-Fraud Centre reports that 15-24 year olds are among the most frequently victimised age groups — partly because they are so active online and partly because they are less likely to report it."),
+    h2("Canada's Cyber Defender: The CCCS"),
+    p("The Canadian Centre for Cyber Security (CCCS) is Canada's national authority on cybersecurity. It is part of the Communications Security Establishment (CSE) — Canada's equivalent of the UK's GCHQ or the US's NSA. The CCCS provides free advice, threat alerts, and resources for all Canadians. Visit cccs.gc.ca for guidance on everything from protecting your home network to understanding national cyber threats."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Turn on two-factor authentication on your most important account — email first. It takes two minutes and dramatically reduces your risk."),
+    p("2) Visit cccs.gc.ca and read their Top 10 IT Security Actions list. It covers the most important basics in plain language."),
+    p("3) Ask yourself: if your phone was stolen right now, which apps would be most dangerous to access? That is your personal priority list for better security.")
+  ],
+  quiz:[
+    {q:"What does the 'A' in the CIA Triad stand for?",opts:["A) Authentication","B) Availability","C) Authority","D) Anonymity"],correct:"B",why:"Availability means keeping systems and data accessible when you need them."},
+    {q:"What kind of attack shut down hospital computer systems in Newfoundland and Labrador in 2021?",opts:["A) A power outage","B) A cyberattack","C) A software update gone wrong","D) A flood"],correct:"B",why:"It was a real cyberattack, not an accident."},
+    {q:"Which type of attacker is mainly motivated by a political message rather than money?",opts:["A) Script kiddie","B) Hacktivist","C) Insider threat","D) Nation-state hacker"],correct:"B",why:"Hacktivists attack to make a political statement."},
+    {q:"What does CCCS stand for?",opts:["A) Canadian Cyber Crime Service","B) Canadian Centre for Cyber Security","C) Canada Cyber Council System","D) Central Canadian Cyber Service"],correct:"B",why:"CCCS = Canadian Centre for Cyber Security, part of CSE."},
+    {q:"True or False: If you're a student with no money, you're not a worthwhile target for cybercriminals.",opts:["A) True","B) False"],correct:"B",why:"False — your email, gaming accounts, and personal details are all worth something to attackers."}
+  ],
+  game:{
+    type:"match",
+    title:"Match the Defender",
+    prompt:"Click a career title on the left, then click the description on the right that goes with it. Get it wrong and both will flash red so you can try again.",
+    left:["Ethical Hacker (Penetration Tester)","Security Analyst","Digital Forensics Investigator","Security Awareness Trainer","Incident Responder"],
+    right:["Teaches employees and students to recognise attacks","Gets paid to legally break into systems to find weaknesses first","Rushes in to contain damage while an attack is actively happening","Watches networks in real time for suspicious activity","Examines devices after an attack to figure out what happened"],
+    correctMap:[1,3,4,0,2],
+    afterNote:"Ethical Hacker = legally breaks in to find weaknesses first. Security Analyst = watches networks in real time. Digital Forensics Investigator = examines devices after an attack. Security Awareness Trainer = teaches people to spot attacks. Incident Responder = contains active attacks as they happen."
+  },
+  next:"Coming up in Module 2: Passwords and Locks — how attackers crack passwords in seconds, and how to build ones they never will."
+},
+{
+  num:2, title:"Passwords and Locks",
+  content:[
+    h1("167 Million Passwords, Cracked"),
+    p("In June 2012, LinkedIn was hacked. At first, attackers were known to have stolen around 6.5 million password hashes — scrambled versions of passwords. But that was not the whole story. In 2016, the full stolen dataset surfaced for sale on the dark web, and the real number turned out to be far bigger: 117 million password hashes, eventually linked to 167 million LinkedIn accounts in total. Why so many got cracked? Because most people use terrible passwords."),
+    p("The most common password found in that breach? '123456'. Second most common? 'password'. If your password is on those lists, a hacker doesn't even need to try — they check those first automatically."),
+    h2("How Attackers Actually Crack Passwords"),
+    h3("Method 1: Brute Force"),
+    p("The computer tries every possible combination — aaa, aab, aac, all the way through. Modern computers can try billions of combinations per second. A 6-character lowercase password falls in under a second. A 16-character mixed password could take longer than the age of the universe. Length is everything."),
+    h3("Method 2: Dictionary Attack"),
+    p("Instead of random letters, attackers start with lists of common words, names, and known passwords. 'Tr0ub4dor' looks complicated but is on attacker wordlists because researchers have catalogued millions of these patterns. Swapping 'o' for '0' or 'a' for '@' does not fool modern cracking tools."),
+    h3("Method 3: Credential Stuffing"),
+    p("When any website is hacked and passwords leak, attackers take those email/password combinations and automatically try them on every other site. If you reuse passwords, one breach exposes everything."),
+    dyk("Researchers estimate that potentially up to 24 billion stolen credentials are circulating on dark web marketplaces as of 2025-2026 — up from an estimated 15 billion in 2020-2021. You can check if your email appears in any known breach at haveibeenpwned.com — it is free, safe, and sometimes alarming."),
+    h3("Method 4: Phishing for Passwords"),
+    p("Sometimes there is no need to crack a password — just trick someone into typing it into a fake login page. We cover this in detail in Module 3."),
+    h2("What Actually Makes a Password Strong?"),
+    p("Forget old rules about capital letters and symbols. Here is what actually matters:"),
+    ul([["Length above all: ","Every extra character multiplies cracking time exponentially. 8 characters = crackable in hours. 16 characters = effectively uncrackable with today's technology."],
+        ["Randomness: ","Avoid anything that relates to you — your name, birthday, pet, school, or favourite team. Attackers research their targets."],
+        ["Uniqueness: ","Never reuse passwords across sites. One breach should cost you one account, not your entire digital life."]]),
+    info("The Best Password Strategy:","Use a password manager like Bitwarden (free and open source) or 1Password. It generates a completely random, unique 20-character password for every site and remembers them all. You only need to memorise one strong master password. This is what cybersecurity professionals actually do."),
+    h2("Two-Factor Authentication (2FA): Your Second Lock"),
+    p("Even a perfect password can be stolen. 2FA adds a second verification step — usually a code sent to your phone or generated by an authenticator app. Even if an attacker has your password, they can't get in without that second factor."),
+    p("Types of 2FA, from weakest to strongest:"),
+    ul([["SMS codes (texts): ","Better than nothing, but vulnerable to SIM-swapping attacks where criminals convince your phone carrier to transfer your number to their SIM card."],
+        ["Authenticator apps: ","Much better. Codes are generated on your device and change every 30 seconds. Google Authenticator, Authy, and Microsoft Authenticator all work well."],
+        ["Hardware security keys: ","The gold standard. A physical USB key you plug in to verify your identity. Used by journalists, activists, and anyone with serious security needs."]]),
+    warn("Canadian banks were among the hardest hit by SIM-swapping attacks in 2023-2024. Criminals would call Bell, Rogers, or Telus pretending to be customers, transfer the victim's number, then reset banking passwords using the SMS codes that arrived. If your bank offers an authenticator app, use it instead of SMS."),
+    rule(),
+    h2("The Future of Locks: Quantum Computing and Why Encryption Is at Risk"),
+    p("Before we look ahead, two quick definitions. Encryption is the process of scrambling information using math so that only someone with the right key can unscramble and read it — to anyone else, it just looks like random noise. HTTPS is encryption in action on the web: it is what locks the connection between your browser and a website, so the padlock icon you see in your address bar means your traffic is scrambled and protected in transit."),
+    p("Everything we have covered — passwords, encryption, HTTPS — is built on mathematical problems that take regular computers an impossibly long time to solve. But quantum computers work differently. And they are getting real, fast."),
+    h3("How Quantum Computers Are Different"),
+    p("A regular computer thinks in bits — 0s and 1s. Quantum computers use qubits, which can exist as 0, 1, or both at the same time (called superposition). This lets them explore enormous numbers of possibilities simultaneously. For the specific mathematical problems that underpin modern encryption, this is a game changer."),
+    story("Real Story — The Harvest Now, Decrypt Later Threat:","Intelligence agencies around the world are believed to be collecting encrypted internet traffic today and storing it. They cannot read it yet. But when a powerful enough quantum computer exists, they may be able to decrypt years of stored communications retroactively. Private messages and financial records sent today could potentially be readable in the future by actors who saved them. This is a real concern for governments, journalists, lawyers, and anyone handling sensitive long-term information."),
+    h3("How Close Is the Threat?"),
+    p("Closer than most people realise. Research estimates of the quantum computing power needed to break common encryption have dropped dramatically — from 20 million quantum bits (qubits) in 2019 to potentially as few as 100,000 by early 2026. That scale does not yet exist, but the trajectory is clear."),
+    h3("Post-Quantum Cryptography: The New Locks"),
+    p("Mathematicians have already developed new types of encryption designed to resist quantum computers. In 2024, the US National Institute of Standards and Technology (NIST) published the world's first official post-quantum cryptography standards. Canada's CCCS is actively developing migration guidance for Canadian organisations."),
+    p("The challenge now is not knowing what the solution is — it is upgrading every system, device, and protocol in the world before quantum computers become powerful enough to matter. An enormous project, and it needs people to do it."),
+    career("Cryptographer","Designs and tests the mathematical systems that protect all digital communication. One of the most academically rigorous roles in cybersecurity, with strong math requirements. University of Waterloo's Institute for Quantum Computing is one of the world leaders in this research and actively recruits students."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Go to haveibeenpwned.com and enter your email. If it shows up in a breach, change that password everywhere you used it — immediately."),
+    p("2) Download Bitwarden (free, open source) and use it to generate a new random password for your email account. This one step protects more than almost anything else you could do."),
+    p("3) Enable 2FA on your email using an authenticator app rather than SMS if your provider offers it.")
+  ],
+  quiz:[
+    {q:"What single factor matters most for making a password hard to crack?",opts:["A) Special characters only","B) Length","C) Using your birthday backwards","D) A capital letter at the start"],correct:"B",why:"Length matters most — it multiplies cracking time exponentially."},
+    {q:"What is 'credential stuffing'?",opts:["A) Cramming a password full of symbols","B) Trying stolen username/password pairs on other websites","C) Sending fake login pages","D) Guessing security questions"],correct:"B",why:"Attackers reuse stolen logins across many sites."},
+    {q:"Which type of 2FA is most vulnerable to SIM-swapping attacks?",opts:["A) Hardware security key","B) Authenticator app","C) SMS text codes","D) Fingerprint scan"],correct:"C",why:"SIM-swapping lets criminals intercept SMS codes."},
+    {q:"What does 'harvest now, decrypt later' describe?",opts:["A) Hackers collecting encrypted data today to crack open later with quantum computers","B) Stealing data from farm databases","C) Saving passwords in a notebook","D) Decrypting old emails using AI translation"],correct:"A",why:"Encrypted data is stored now, to be decrypted once quantum computing is powerful enough."},
+    {q:"Which organisation published the first official post-quantum cryptography standards in 2024?",opts:["A) CCCS","B) NIST","C) ISC2","D) RCMP"],correct:"B",why:"NIST published the first official standards in 2024."}
+  ],
+  game:{
+    type:"classify",
+    title:"Crack or Secure?",
+    prompt:"Sort each password into Weak, Medium, or Strong, then read why.",
+    categories:["Weak","Medium","Strong"],
+    items:[
+      {label:"'password123'", correct:"Weak", why:"A common word plus simple numbers — it's on every attacker's wordlist."},
+      {label:"'Tr0ub4dor&3'", correct:"Weak", why:"Looks complex, but this exact letter-swap pattern is well known to password-cracking tools."},
+      {label:"'correcthorsebatterystaple'", correct:"Strong", why:"Long, made of unrelated random words — hard to guess or brute-force."},
+      {label:"'Max2010!'", correct:"Weak", why:"Looks like a name plus a birth year — easy to personalise-guess."},
+      {label:"A random 20-character string from a password manager", correct:"Strong", why:"Fully random and long — exactly what a password manager generates for you."}
+    ]
+  },
+  next:"Coming up in Module 3: Don't Take the Bait — phishing emails, phone scams, and the social engineering tricks that fool even smart people."
+},
+{
+  num:3, title:"Don't Take the Bait",
+  content:[
+    h1("The $1 Million Email"),
+    p("In 2019, the City of Saskatoon received an email from what appeared to be a construction company it regularly worked with. The email explained that the company had changed its banking details and asked the city to update its payment records. One million dollars was transferred to the wrong account — controlled by criminals who had been monitoring the city's email traffic for months."),
+    p("The attackers did not break any code. They did not install any virus. They sent an email. And it worked."),
+    h2("What Is Social Engineering?"),
+    p("Social engineering is the art of hacking human beings rather than computer systems. Attackers exploit three things that make us human: trust, helpfulness, and the tendency to act fast under pressure. When someone we trust tells us something is urgent, our brain's careful thinking tends to get bypassed. Attackers know this and design their messages accordingly."),
+    p("Phishing is the most common form — mass fake messages pretending to be trusted organisations. But social engineering has many forms:"),
+    ul([["Phishing: ","Fake emails from banks, services, the Canada Revenue Agency, shipping companies, or tech platforms — designed to steal your login details or install malware."],
+        ["Spear Phishing: ","A targeted attack aimed at one specific person. The attacker researches you first, uses your real name, mentions actual colleagues or events, and crafts something believable."],
+        ["Smishing: ","Phishing via text message. 'Your Canada Post parcel is waiting — pay $2.99 to release it.' Millions of Canadians receive these every year."],
+        ["Vishing: ","Voice phishing — a call from someone pretending to be the CRA, RCMP, Microsoft, or your bank."],
+        ["Pretexting: ","Inventing a story to gain trust. 'I'm from IT support — we've detected suspicious activity on your account. Can you confirm your password so I can check?'"],
+        ["Quishing: ","Phishing using fake QR codes. Increasingly common on posters, parking meters, and restaurant menus — redirecting you to malicious websites."]]),
+    story("Real Story — The CRA Gift Card Scam:","CRA phone scams have cost Canadians tens of millions of dollars. The script is almost always identical: a caller claims to be a CRA agent, says you owe back taxes, threatens arrest or legal action if you do not pay immediately, and demands payment in iTunes or Google Play gift cards. The CRA will NEVER call and demand immediate gift card payment. Never. If you get this call, hang up. If you are unsure, look up the CRA's official contact information yourself on canada.ca and call that number directly."),
+    h2("Why Smart People Fall For It"),
+    p("Phishing victims are not foolish. Studies consistently show that even cybersecurity professionals click phishing links occasionally. Here is why it works on everyone:"),
+    ul([["Cognitive overload: ","We process hundreds of messages a day. We cannot critically evaluate every single one."],
+        ["Authority bias: ","We are conditioned to respond to authority — banks, government agencies, employers."],
+        ["Urgency and fear: ","'Your account will be closed in 24 hours.' Fear triggers fast reactions, which is exactly what attackers want."],
+        ["Familiarity: ","A well-crafted spear phishing email uses your real name, mentions your actual bank, references a recent event. It feels real because some of the details are real."]]),
+    warn("AI is making phishing dramatically harder to spot. Attackers now use AI to write flawless, personalised emails in any language, with zero spelling errors. The old advice to 'watch for bad grammar' is increasingly unreliable. The technical checks below matter more than ever."),
+    h2("How to Spot a Phishing Attempt (The Technical Checks)"),
+    p("Do not rely on your gut alone. Run through these before you click anything:"),
+    ul([["Check the actual sender email address, ","not just the display name. 'CRA Refunds' can be sent from attackers@fake-cra.xyz. The display name is meaningless. The actual address is what counts."],
+        ["Hover before you click ","— hover your mouse over any link and check the URL that appears at the bottom of your screen. Does it actually go to canada.ca or to something slightly different?"],
+        ["Watch for urgency and threats ","— 'Act now or lose access!' is a manipulation tactic, not normal communication from legitimate organisations."],
+        ["Question unexpected requests ","— your bank already has your details. The CRA already has your information. Any message asking you to 're-verify' sensitive details is highly suspicious."],
+        ["When in doubt, go direct ","— open a new browser tab, type the organisation's official address yourself, and log in there rather than clicking any link."],
+        ["Call and verify ","— if someone claiming to be from your bank or employer asks you to do something unusual, hang up and call back using a number you know is real."]]),
+    h2("Deepfake Vishing: The Next Level"),
+    p("Attackers can now clone someone's voice using just a few seconds of audio from a public video or voicemail. In 2024, a finance worker in Hong Kong was tricked into transferring $25 million USD after a video call where every other participant — including the company's CFO — was a deepfake AI. This is not science fiction. It is happening now."),
+    p("The defence? Establish a verification code word or a call-back process with anyone you would take financial or security instructions from. No code, no action — regardless of how convincing they seem."),
+    h2("If You Fall For It — Act Fast"),
+    ul([["",""+"Change the compromised password immediately."],
+        ["","Enable 2FA on that account if you have not already."],
+        ["","Tell an adult or your school's IT team — reporting quickly limits the damage."],
+        ["","Report it to the Canadian Anti-Fraud Centre at antifraudcentre.ca or call 1-888-495-8501."],
+        ["","Check your account's recent activity for anything you did not do."]]),
+    info("No Shame in It:","Phishing happens to cybersecurity professionals, executives, and government workers. Being caught once is not a failure — not reporting it is. The faster you act, the less damage gets done."),
+    career("Security Awareness Trainer","Designs and delivers training programmes that teach employees to recognise phishing and social engineering. One of the most in-demand roles in corporate Canada right now."),
+    career("Threat Intelligence Analyst","Tracks active phishing campaigns and attacker techniques, producing intelligence that helps organisations prepare before attacks arrive."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("Try Google's free Phishing Quiz at phishingquiz.withgoogle.com — it shows real and fake emails side by side and challenges you to spot the difference. Most people get at least one wrong. Then check out the Canadian Anti-Fraud Centre's ScamWatch page at antifraudcentre.ca for the latest active scams targeting Canadians.")
+  ],
+  quiz:[
+    {q:"What is 'vishing'?",opts:["A) Video phishing","B) Voice phishing over the phone","C) Visual phishing using images","D) Virus phishing"],correct:"B",why:"Vishing = voice phishing, usually over a phone call."},
+    {q:"Which of these would the real CRA NEVER ask you to use to pay back taxes?",opts:["A) Cheque","B) Online banking","C) Gift cards","D) Pre-authorized debit"],correct:"C",why:"Gift cards are a guaranteed scam sign — the real CRA never asks for them."},
+    {q:"What should you do BEFORE clicking a link in an unexpected email?",opts:["A) Trust the display name","B) Hover over it to check the real URL","C) Reply asking if it's legit","D) Forward it to a friend first"],correct:"B",why:"Hovering reveals the real destination URL."},
+    {q:"What technique powered the $25 million deepfake scam in 2024?",opts:["A) A fake email","B) Cloned voices and video on a live call","C) A text message","D) Phone number spoofing alone"],correct:"B",why:"A deepfake video call cloned multiple people, including the CFO."},
+    {q:"If you fall for a phishing attempt, what's the FIRST thing you should do?",opts:["A) Do nothing and hope no one notices","B) Change the compromised password immediately","C) Delete the account entirely","D) Wait a week to see what happens"],correct:"B",why:"Acting fast limits the damage — change the password right away."}
+  ],
+  game:{
+    type:"classify",
+    title:"Spot the Phish",
+    prompt:"Four messages below — two are real, two are phishing. Sort each one, then read the red flag.",
+    categories:["Phishing","Likely Real"],
+    items:[
+      {label:"An email from 'security@yourbank-canada-verify.com' saying your account will close in 2 hours unless you click to confirm your password.", correct:"Phishing", why:"Fake-looking domain, urgency, and a threat — classic phishing."},
+      {label:"A text from your school's official number reminding you about a field trip form due Friday.", correct:"Likely Real", why:"Known sender, no urgent demand, no payment request."},
+      {label:"A call claiming to be the CRA, demanding immediate payment in Google Play gift cards or police will be sent.", correct:"Phishing", why:"The CRA never demands gift cards — a guaranteed scam pattern."},
+      {label:"An email from your actual bank's real domain confirming a purchase you just made, with no links to click.", correct:"Likely Real", why:"Matches a purchase you actually made, with no action required."}
+    ]
+  },
+  next:"Coming up in Module 4: Your Digital Footprint — what the internet remembers about you, how it can be used against you, and how to take back control."
+},
+{
+  num:4, title:"Your Digital Footprint",
+  content:[
+    h1("A Security Researcher Found a Stranger's Home Address in 3 Minutes"),
+    p("She started with nothing except a public Instagram account. Using the cafe name in the background of one photo, the bus route visible in another, and a distinctive apartment window in a third, she triangulated the exact building. A quick Yelp search confirmed the neighbourhood. Google Street View confirmed the front door. Three minutes. No hacking required."),
+    p("This is not a cautionary tale about being careless online. The account owner was careful. It is a demonstration of what OSINT — Open Source Intelligence — can do, and it is a technique used by security professionals, journalists, law enforcement, and unfortunately, criminals."),
+    h2("What Is OSINT?"),
+    p("OSINT — Open Source Intelligence — is the practice of gathering information from publicly available sources. Nothing illegal, no hacking required. Just smart searching. It is a core cybersecurity skill used to:"),
+    ul([["","Research targets before a penetration test (ethical hackers do this)"],
+        ["","Investigate suspects in criminal cases (law enforcement uses it constantly)"],
+        ["","Track disinformation campaigns (journalists and researchers use it)"],
+        ["","Enable phishing and social engineering attacks (criminals use it)"]]),
+    p("The same tool in different hands. Understanding what is visible about you is the first step in protecting yourself."),
+    h2("What Can Someone Learn About You Right Now?"),
+    p("From your public social media profiles alone, an OSINT researcher can often determine:"),
+    ul([["","Your full name, school, and roughly where you live"],
+        ["","Your friend and family network and their names"],
+        ["","Your hobbies, interests, daily routine, and upcoming plans"],
+        ["","Your email address and other usernames across platforms"],
+        ["","Recent significant events in your life (new job, travel, relationship)"],
+        ["","Potentially your home address from location data or photo backgrounds"]]),
+    dyk("When you take a photo on your smartphone, it often embeds invisible metadata — including the exact GPS coordinates of where the photo was taken. Most social media platforms strip this when you upload, but messaging apps and direct file sharing often do not. Someone you send a photo to directly may be able to see precisely where you took it."),
+    h2("How Your Footprint Enables Attacks"),
+    story("Real Story — Security Question Exploitation:","A high school student in Ontario had their gaming account stolen. The attacker had not guessed the password — they had answered the security question 'What is your pet's name?' using information from the student's own Instagram account, where photos of the family dog were captioned with its name. Security questions are only as secure as the information they ask about."),
+    p("Here is how attackers use your digital footprint:"),
+    ul([["Spear Phishing: ","'Hi Alex, following up on the Minecraft server you mentioned on Reddit last Tuesday...' That personal detail makes the message feel real."],
+        ["Security Question Bypass: ","Your pet's name, mother's maiden name, first school — often findable online if you have shared it."],
+        ["Impersonation: ","Copying your photos and details to create a fake profile to deceive your contacts."],
+        ["Doxxing: ","Collecting and publishing someone's personal information online to harass or intimidate them. A serious and growing issue for young people."],
+        ["Physical Safety Risks: ","Running route apps, tagged locations, and checking in at places can reveal your physical whereabouts to anyone watching."]]),
+    h2("Canadian Privacy Laws: What You Are Entitled To"),
+    p("In Canada, you have legal privacy rights that most people do not know about:"),
+    ul([["PIPEDA (Personal Information Protection and Electronic Documents Act): ","Canada's main federal privacy law for companies. It applies right across the country — except in provinces that have their own privacy law considered \"substantially similar,\" which currently means Alberta, British Columbia, and Quebec. In those provinces, the provincial law takes over instead. Either way, companies must get your consent before collecting or sharing your personal information, and you have the right to see what they hold about you."]]),
+    info("Your Rights:","You can ask any Canadian company what personal information they hold about you, how they use it, and request that it be corrected or deleted — it is your legal right under PIPEDA."),
+    rule(),
+    h2("A Law Being Written About You, Right Now: Bill C-34"),
+    p("Most laws you learn about in school were settled long before you were born. This one is not. In June 2026, while you are taking this course, the Canadian government tabled Bill C-34, the Safe Social Media Act — and it could directly change how you and your friends use the internet."),
+    h3("What the Bill Would Do"),
+    ul([["","Bar anyone under 16 from using regulated social media platforms, unless a platform proves it has strong enough safeguards to earn an exemption."],
+        ["","Require age verification for everyone — not just teenagers — before using those platforms."],
+        ["","Create a brand-new Digital Safety Commission of Canada to write the detailed rules and enforce them."],
+        ["","Apply penalties of up to 3% of a company's global revenue, or $10 million, for platforms that do not comply."]]),
+    p("As of mid-2026, this is still a bill, not a law — it needs to pass the House of Commons and the Senate, then receive Royal Assent, before any of it takes effect. It is also a fast-moving story: details, timelines, and even whether it passes at all could change, so treat everything below as a snapshot of where things stood as this course was written, not a final, settled outcome."),
+    h3("Why People Disagree About It"),
+    p("This is exactly the kind of privacy trade-off Module 1's CIA Triad warned you about: protecting one thing (younger kids' safety) can come at the cost of another (everyone's privacy and Confidentiality). Reasonable people land in different places on it."),
+    ul([["The case for it: ","Younger teens and kids are especially vulnerable to the OSINT risks, predatory contact, and harmful content covered earlier in this module. Supporters argue a clear age line and real enforcement could meaningfully reduce that risk."],
+        ["The case against it: ","Michael Geist, a leading Canadian internet law scholar at the University of Ottawa, has raised serious concerns about the bill. His central concern: proving you are 16 or older could require every single Canadian — not just kids — to upload ID or biometric data to a platform just to keep using it. He also points out the Digital Safety Commission that would enforce the law does not exist yet, so the bill could take effect with 'no standards, no privacy review, and no enforcement' ready to go."]]),
+    p("Geist raises a second concern too. The government has floated calling the under-16 rule 'temporary,' since a platform could earn back access later by proving it is safe. But he argues that label is misleading: to stop anyone under 16 from using a platform, the platform first has to know everyone's age — there is no way to check one age group without checking all of them. So even a 'temporary' rule still means building a permanent system: an ID-checking process and a regulator that, once running, do not simply switch off."),
+    p("That matters because ID documents and biometric data, like a face scan used to estimate your age, are some of the most sensitive personal information that exists. Protecting them properly requires strict data retention rules: exact limits on how long that information can be kept and a clear deadline for deleting it. But strict, well-enforced retention rules are hard to guarantee in a system built to run permanently — the longer any system exists, the more chances there are for those rules to loosen, get bypassed, or simply fail to keep up. That is exactly the kind of long-term risk a 'temporary' label can hide."),
+    warn("Notice the irony: a law designed to protect privacy and safety could end up requiring more personal data collection from everyone, not less. There is rarely a perfectly clean answer in privacy policy — only trade-offs, which is exactly why people who can think clearly about them are valuable."),
+    h3("Does Banning Actually Work?"),
+    story("Real Story — Australia's Under-16 Ban:","Australia passed a similar law, and it is the example most experts point to. Kids found ways around the age checks almost immediately — using a VPN to appear to log in from another country, borrowing an older sibling's account, or simply entering a fake birthdate. Even Australia's own online safety regulator has admitted the rule has been hard to enforce, with no clear proof it has reduced harm. It is a real lesson in cybersecurity thinking: a rule only works if people cannot easily route around it — and determined teenagers usually find a way."),
+    p("So if banning does not fully work, what is the alternative? Geist points to a different idea: instead of an age ban, require platforms and AI chatbots to follow a 'duty to act responsibly.' This would mean making companies design their products more safely from the start, be transparent about how they work, and face real legal consequences if they do not — without needing to check anyone's ID or lock people out. The idea is to put the responsibility on the companies building these tools, rather than on every single user proving who they are."),
+    info("Think About It:","Two different approaches are on the table here. One says: verify everyone's age, and block kids under 16 from regulated platforms. The other says: do not check anyone's ID — instead, force companies to design safer products and hold them legally responsible if they do not. Which approach do you think better balances safety and privacy? Is there a version that combines both? There is no single right answer — but being able to weigh trade-offs like this is exactly the kind of thinking this field needs."),
+    h2("Taking Back Control — Practical Steps"),
+    ul([["Audit your public profiles ","— Search your own name. Check what comes up. Anything you would be uncomfortable with a stranger seeing should be locked down or removed."],
+        ["Set accounts to private ","— Instagram, TikTok, Snapchat, and X all default to public. Change that."],
+        ["Review app permissions ","— Does a flashlight app need access to your contacts and location? Deny permissions that make no sense for what the app does."],
+        ["Use different usernames ","— Using the same handle everywhere makes it easy to link all your accounts. Consider different names for different platforms."],
+        ["Use a separate email for sign-ups ","— Create a second email address specifically for website registrations. Keep your main email cleaner and more private."],
+        ["Location awareness ","— Turn off always-on location sharing for apps that do not genuinely need it."]]),
+    career("OSINT Analyst","Researches individuals, organisations, or events using publicly available sources. Used in corporate due diligence, fraud investigation, and threat intelligence. One of the fastest-growing roles in the security sector."),
+    career("Privacy Engineer","Builds systems and products that protect user privacy by design — collecting only what is needed and protecting it properly. In high demand as Canadian privacy law tightens."),
+    career("Digital Forensics Investigator","Recovers and analyses digital evidence — deleted files, metadata, location history, communication logs — for legal cases. Works closely with police, lawyers, and courts across Canada."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Google yourself — your full name plus your city. See what appears. Then add your school name and try again."),
+    p("2) Pick your most-used social media account and do a full privacy audit: who can see your posts? Who can see your friends list? Lock down anything you would not want a stranger to access."),
+    p("3) Visit justdeleteme.xyz — a directory that shows how hard or easy it is to delete your account from hundreds of websites.")
+  ],
+  quiz:[
+    {q:"What does OSINT stand for?",opts:["A) Online Security Intelligence","B) Open Source Intelligence","C) Operational Security Internet Network","D) Official State Intelligence"],correct:"B",why:"OSINT = Open Source Intelligence, gathered from public sources."},
+    {q:"Which Canadian privacy law is already fully in effect and considered one of the strongest in North America?",opts:["A) Bill C-27","B) Quebec's Law 25","C) Bill C-34","D) The PIPEDA Amendment Act"],correct:"B",why:"Quebec's Law 25 is already in force and very strong."},
+    {q:"What does Bill C-34, the Safe Social Media Act, propose?",opts:["A) Banning all social media in Canada","B) Age verification for everyone and a ban on regulated platforms for under-16s","C) Free internet access for all Canadians","D) Banning AI chatbots entirely"],correct:"B",why:"It proposes age verification for everyone plus an under-16 ban on regulated platforms."},
+    {q:"What is one major criticism of Bill C-34 raised by experts like Michael Geist?",opts:["A) It doesn't go far enough to protect kids","B) Age verification could require ALL Canadians, not just kids, to hand over ID","C) It bans too few platforms","D) It is too expensive to pass"],correct:"B",why:"To check one age group, you have to check everyone's age."},
+    {q:"Why is metadata hidden in photos a privacy risk?",opts:["A) It changes the photo's colours","B) It can reveal the exact GPS location where a photo was taken","C) It slows down your phone","D) It only increases file size"],correct:"B",why:"Photo metadata can include exact GPS coordinates."}
+  ],
+  game:{
+    type:"classify",
+    title:"OSINT Detective",
+    prompt:"Here are three public social media captions from a fictional student, 'Jordan': (1) 'Best birthday ever turning 15 today, thanks Westview High drama club!' (2) 'Bailey (my golden retriever) just learned to fetch — 3 years old today!' (3) 'Bus 14 is NEVER on time smh, late to first period again.' For each fact below, decide: did an attacker just learn this from the posts, or not?",
+    categories:["Revealed","Not Revealed"],
+    items:[
+      {label:"Jordan's age (15)", correct:"Revealed", why:"\"turning 15 today\" gives the exact age."},
+      {label:"Jordan's school name (Westview High)", correct:"Revealed", why:"Named directly in the first caption."},
+      {label:"A pet's name and age — a classic security-question answer (Bailey, golden retriever, 3)", correct:"Revealed", why:"Pet names are a common 'forgot password' security question."},
+      {label:"Jordan's daily commute and approximate class schedule (Bus 14, first period)", correct:"Revealed", why:"Tells an attacker roughly where and when Jordan will be."},
+      {label:"Jordan's home address", correct:"Not Revealed", why:"None of the three captions mention an address."},
+      {label:"Jordan's phone number", correct:"Not Revealed", why:"No contact info appears in any of the captions."}
+    ],
+    afterNote:"None of this required hacking — just reading public posts carefully, which is exactly what real OSINT analysts and attackers both do."
+  },
+  next:"Coming up in Module 5: Malware Monsters — viruses, ransomware, and why even hospitals cannot always keep up with the attacks."
+},
+{
+  num:5, title:"Malware Monsters",
+  content:[
+    h1("Christmas at SickKids — Ransomware Hit a Children's Hospital"),
+    p("In December 2022, The Hospital for Sick Children in Toronto — SickKids, one of the most beloved institutions in Canada — was hit by a ransomware attack. Systems went offline. Lab results were delayed. Staff reverted to paper. Prescription processing slowed. During the holiday season, when worried families were already stressed, the hospital was scrambling to keep going without its computers."),
+    p("The attackers were a criminal group called LockBit. They later issued a rare apology — claiming an affiliate had attacked the hospital against their internal rules — and provided a free decryptor. SickKids recovered. But the attack had cost weeks of disruption and revealed just how vulnerable critical infrastructure can be."),
+    h2("What Is Malware?"),
+    p("Malware is short for malicious software — any program designed to damage, disrupt, steal from, or gain unauthorised access to a computer system. It is the digital equivalent of a burglar, a vandal, and a spy all at once, depending on the type."),
+    h3("The Main Types"),
+    ul([["Ransomware: ","Encrypts all your files with a secret key that only the attacker has, then demands payment — usually in cryptocurrency — to unlock them. If you do not pay, your files may be permanently lost or published online. The fastest-growing and most damaging type of malware."],
+        ["Virus: ","Attaches itself to legitimate files and spreads when those files are shared. Needs a human action to spread — like a cold that spreads through handshakes."],
+        ["Worm: ","Spreads automatically across networks without needing anyone to open anything. Much faster and harder to contain than a virus."],
+        ["Trojan: ","Disguises itself as something useful — a free game, a cracked software tool, a helpful app — but secretly installs malicious software when you run it."],
+        ["Spyware: ","Hides silently on your device, recording keystrokes, taking screenshots, or streaming your camera and microphone without your knowledge."],
+        ["Adware: ","The mildest form — usually floods your screen with ads. Sometimes bundled with free software, and occasionally a sign of something worse underneath."],
+        ["Rootkits: ","Deeply embedded malware that hides itself from your operating system. Extremely difficult to detect and remove — sometimes the only fix is a complete system reinstall."]]),
+    story("Real Story — City of Hamilton Ransomware (2024):","In February 2024, the City of Hamilton, Ontario was hit by a major ransomware attack that knocked out city services for weeks. Online bill payments went down. Transit services were disrupted. Staff could not access their systems. Some services were offline for months. The estimated cost ran into tens of millions of dollars. Hamilton is Ontario's third-largest city. Ransomware does not discriminate by size."),
+    h2("How Malware Gets In"),
+    ul([["Phishing emails: ","The number-one delivery method. An attachment or link in an email installs malware when opened or clicked."],
+        ["Malicious downloads: ","Cracked software, pirated movies, free games — often bundled with malware. If it seems too good to be free, it usually is not."],
+        ["Drive-by downloads: ","Simply visiting a compromised website can install malware, particularly on outdated browsers."],
+        ["USB drives: ","A dropped USB drive in a car park is a classic attacker trick. Plugging in an unknown USB is always a risk."],
+        ["Exploiting unpatched software: ","If your software has a known vulnerability and you have not installed the patch, attackers can exploit it remotely with no action from you."],
+        ["Supply chain attacks: ","Attackers compromise legitimate software — so when you install a trusted update, the update itself contains malware."]]),
+    h2("How Defenders Fight Back"),
+    ul([["Antivirus and Endpoint Detection: ","Software that scans files and monitors behaviour for signs of malware, not just known patterns."],
+        ["Firewalls: ","Control what traffic can enter and leave a network."],
+        ["Sandboxing: ","Opens suspicious files in an isolated virtual environment to see what they do before letting them near real systems."],
+        ["Network Segmentation: ","Dividing a network into isolated zones so that even if malware gets in, it cannot spread everywhere."],
+        ["Offline Backups: ","Regular copies of data stored somewhere completely disconnected from the network — the most effective protection against ransomware."]]),
+    rule(),
+    h2("The Patching Problem: Why Defenders Cannot Keep Up"),
+    p("Here is an uncomfortable truth about cybersecurity in 2026: defenders are losing the race against time. Not because they are incompetent — but because the scale of the problem has exploded."),
+    h3("What Is a Patch?"),
+    p("When a vulnerability — a security flaw — is discovered in software, developers release an update called a patch. The problem is that new vulnerabilities are discovered constantly, patches need testing before deployment, and most organisations run hundreds or thousands of different software products. The math does not add up."),
+    h3("The Real Numbers"),
+    ul([["","More than 29,000 new software vulnerabilities were published in 2023 — roughly 80 per day."],
+        ["","About 50-60% of newly disclosed vulnerabilities now have working exploit code available within 48 hours of public disclosure."],
+        ["","In 2025, only 26% of critical vulnerabilities on the US government's Known Exploited Vulnerabilities list were fully fixed — down from 38% the year before."],
+        ["","The average time for an organisation to fully patch a serious vulnerability: 43 days. Attackers move in hours."]]),
+    warn("71% of cybersecurity professionals report that patching is too complex and time-consuming. The industry is actively pushing back — calling for better automation, risk-based prioritisation, and realistic workload expectations. Burnout is a real problem. The field is working hard to fix this."),
+    h3("Why This Creates Career Opportunity"),
+    p("This crisis is not going away — it is getting worse as AI finds vulnerabilities even faster (see Modules 7 and 8). The professionals who understand how to prioritise, automate, and manage this chaos are among the most valued in the entire technology sector."),
+    career("Malware Analyst","Reverse-engineers malicious software to understand exactly how it works. Helps build detections and guide defenders. Works at security firms, antivirus companies, and government agencies like the CCCS."),
+    career("Incident Responder","The 911 of cybersecurity. When an attack is happening right now, they contain the damage, investigate the breach, and restore systems. High-pressure, high-impact, and very well paid."),
+    career("Vulnerability Manager","Tracks the constant stream of new vulnerabilities and decides which need fixing first based on risk. Needs both technical knowledge and the ability to communicate priorities to non-technical leadership."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Check your phone and computer for pending updates and install them right now. Every skipped update is a potential open door."),
+    p("2) Search 'ransomware attack Canada 2024' in a news app and read one recent story. Notice what type of organisation was hit, how long the disruption lasted, and whether they paid the ransom."),
+    p("3) Check whether any apps on your device came from sources other than the official App Store or Google Play. Unofficial sources are a major vector for mobile malware.")
+  ],
+  quiz:[
+    {q:"What does ransomware do?",opts:["A) Deletes files permanently right away","B) Encrypts your files and demands payment to unlock them","C) Slows down your internet connection","D) Sends spam emails from your account"],correct:"B",why:"Ransomware encrypts files for ransom."},
+    {q:"What is the key difference between a virus and a worm?",opts:["A) There is no real difference","B) A worm spreads on its own with no human action; a virus needs a human to share or open something","C) Viruses only affect phones","D) Worms only affect Mac computers"],correct:"B",why:"Worms self-spread; viruses need human action."},
+    {q:"Which Canadian hospital was hit by LockBit ransomware in December 2022?",opts:["A) Toronto General Hospital","B) SickKids Hospital","C) Vancouver General Hospital","D) Ottawa Civic Hospital"],correct:"B",why:"SickKids Hospital was hit in December 2022."},
+    {q:"According to this module, what percentage of critical vulnerabilities were fully patched in 2025?",opts:["A) 80%","B) 60%","C) 26%","D) 95%"],correct:"C",why:"Only 26% were fully patched in 2025."},
+    {q:"What is the single most effective protection against ransomware?",opts:["A) A strong password","B) Offline backups disconnected from the network","C) Antivirus software alone","D) A VPN"],correct:"B",why:"Offline backups can't be touched by network-based ransomware."}
+  ],
+  game:{
+    type:"match",
+    title:"Malware Match",
+    prompt:"Click a malware type on the left, then click the behaviour on the right that matches it.",
+    left:["Trojan","Worm","Spyware","Adware","Rootkit"],
+    right:["Spreads automatically across a network with no human action","Disguises itself as something useful, like a free game","Hides so deeply it evades your operating system entirely","Records your keystrokes and screen silently","Mostly just floods your screen with unwanted ads"],
+    correctMap:[1,0,3,4,2],
+    afterNote:"Trojan disguises itself. Worm self-spreads. Spyware records silently. Adware floods you with ads. Rootkit hides deepest and is the hardest to remove."
+  },
+  next:"Coming up in Module 6: Wi-Fi and the Internet's Plumbing — how your data travels, what happens on public Wi-Fi, and why the padlock in your browser matters more than you think."
+},
+{
+  num:6, title:"Wi-Fi and the Internet",
+  content:[
+    h1("Every Time You Connect, Something Incredible Happens"),
+    p("Right now, as you read this on a connected device, your data is travelling through a network of cables, routers, satellites, and wireless signals that spans the entire planet. Some of those cables run 6,000 metres under the Atlantic Ocean. The whole system moves roughly 5 quintillion bytes of data every single day."),
+    p("Understanding how this works is not just interesting — it is essential for understanding where attacks can happen and how defenders stop them."),
+    h2("The Internet's Basic Building Blocks"),
+    h3("Packets"),
+    p("Data does not travel as one continuous stream. It is broken into small labelled chunks called packets — like a long letter cut into a hundred pieces, each mailed separately and reassembled at the destination. Each packet contains the data, where it came from, and where it is going. Packets might take completely different routes across the internet and still arrive correctly."),
+    h3("IP Addresses"),
+    p("Every device on the internet has an IP address — a unique numerical label, like a home address for digital communication. When you visit a website, your device's IP address goes along so the website knows where to send the response. Your home's public IP is assigned by your internet provider — Bell, Rogers, Telus, Videotron, Shaw, and others."),
+    h3("DNS — The Internet's Phone Book"),
+    p("When you type 'cbc.ca' into your browser, your computer does not actually know where that is. It asks a DNS server to translate the human-readable name into an IP address it can use. This happens in milliseconds, thousands of times a day, invisibly. DNS attacks — like DNS poisoning, which redirects you to fake websites — are particularly dangerous because they are so hard to detect."),
+    h3("HTTPS and Encryption"),
+    p("See the padlock icon and 'https://' at the start of a web address? That S stands for Secure. The connection between your browser and the website is encrypted — scrambled so that anyone intercepting the traffic sees only gibberish. Without HTTPS, someone on the same network could read everything you send and receive in plain text."),
+    dyk("Canada has some of the most important internet infrastructure in the world, including landing stations for transatlantic undersea cables. These are considered critical national infrastructure and are a target for nation-state cyberattacks. The CCCS works specifically to protect them."),
+    h2("Why Public Wi-Fi Is a Hacker's Hunting Ground"),
+    p("When you connect to public Wi-Fi at a Tim Hortons, a shopping mall, an airport, or a library, you are sharing a network with every other person there — including anyone who might want to intercept your traffic."),
+    h3("Man-in-the-Middle (MitM) Attacks"),
+    p("An attacker on the same network positions themselves between you and the website you are visiting. They receive your request, forward it to the site, receive the response, and forward it back to you — while silently reading (and potentially modifying) everything that passes through. On unencrypted connections, this is trivially easy."),
+    h3("Evil Twin Networks"),
+    p("An attacker sets up a fake Wi-Fi hotspot with a convincing name — 'Pearson_Airport_Free_WiFi', 'TimHortons_Guest', 'Library_Public_WiFi' — in a public location. Your device connects, thinking it is legitimate. All your traffic now passes through the attacker's device. This requires less than $50 of equipment and basic technical knowledge."),
+    story("Real Story — The Airport Honeypot:","A security researcher set up a fake Wi-Fi hotspot named 'Free_Airport_Wifi' in a major Canadian airport for one hour with permission, as part of a research demonstration. Within that hour, hundreds of devices connected automatically — including several that then transmitted login credentials to email and banking apps checking for new messages in the background. Most users had no idea."),
+    warn("Be especially careful about your phone automatically connecting to networks it has seen before. If you once connected to 'Coffee_House_WiFi', your phone will automatically connect to any future network with that name — including a fake one set up nearby."),
+    h2("VPNs: Your Privacy Shield on the Road"),
+    p("A VPN (Virtual Private Network) creates an encrypted tunnel between your device and a server operated by the VPN provider. All your traffic travels through this tunnel — so even on a public network, an eavesdropper sees only scrambled data going to the VPN server, not your actual destination or content."),
+    p("What a VPN does:"),
+    ul([["",""+"Encrypts your traffic on public networks"],["","Hides your real IP address from websites you visit"],["","Prevents your internet provider from seeing your browsing activity"]]),
+    p("What a VPN does NOT do:"),
+    ul([["",""+"Make you anonymous — the VPN provider can see your traffic"],["","Protect you from malware or phishing"],["","Protect you if the VPN provider itself is compromised or dishonest"]]),
+    info("Choosing a VPN:","Avoid free VPNs — they often sell your browsing data, defeating the purpose. Reputable paid options include Mullvad, ProtonVPN, and ExpressVPN. Many Canadian lawyers, journalists, and remote workers use VPNs as standard practice."),
+    h2("Firewalls: The Digital Bouncers"),
+    p("A firewall monitors all traffic entering and leaving a network, blocking anything that violates its rules. Your home router almost certainly has a basic firewall built in. Corporate networks have sophisticated firewalls that inspect packet contents, track connection patterns, and block traffic from known malicious addresses automatically."),
+    h2("Safe Browsing in Practice"),
+    ul([["Always check for HTTPS ","before entering any personal or payment information — especially on banking, shopping, and government sites."],
+        ["Keep your browser updated ","— browsers like Chrome, Firefox, and Safari patch security vulnerabilities constantly. Running outdated versions leaves you exposed."],
+        ["Use a reputable DNS provider ","— consider Cloudflare's 1.1.1.1, which is faster than most ISP defaults and more privacy-focused."],
+        ["Think before installing browser extensions ","— extensions can see everything you type in your browser. Only install ones from publishers you trust."],
+        ["On public Wi-Fi, ","use your VPN or favour your phone's mobile data (Bell, Rogers, Telus 4G or 5G) for anything sensitive."]]),
+    career("Network Security Engineer","Designs and maintains the firewalls, routers, and monitoring systems that protect an organisation's network. High demand across Canadian banks, telecoms, and government agencies."),
+    career("SOC Analyst (Security Operations Centre)","Monitors network traffic in real time, investigating alerts and responding to threats. The most common entry-level technical cybersecurity role in Canada — available at virtually every large organisation and at Canadian managed security providers like eSentire (Waterloo, ON) and Herjavec Group (Toronto, ON)."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Visit whatismyipaddress.com to see your public IP address and what your internet provider reports as your location."),
+    p("2) Visit dnsleaktest.com to check whether your DNS queries are private or leaking to your ISP."),
+    p("3) Next time you are in a coffee shop or public space, look at how many Wi-Fi networks are visible on your phone. Think about which ones might be real and which might be fake.")
+  ],
+  quiz:[
+    {q:"What does DNS do?",opts:["A) Encrypts your data","B) Translates website names into IP addresses","C) Blocks viruses","D) Speeds up downloads"],correct:"B",why:"DNS translates names like cbc.ca into IP addresses."},
+    {q:"What does the 'S' in HTTPS stand for?",opts:["A) Server","B) Secure","C) System","D) Speed"],correct:"B",why:"HTTPS = HTTP Secure."},
+    {q:"What is an 'Evil Twin' network?",opts:["A) A virus that copies itself","B) A fake Wi-Fi hotspot designed to look legitimate","C) Two hackers working together","D) A backup router"],correct:"B",why:"An Evil Twin mimics a real network's name to trick you."},
+    {q:"What does a VPN primarily protect?",opts:["A) Your physical device from theft","B) Your traffic from being read by others on the same network","C) Your social media passwords automatically","D) Your phone's battery life"],correct:"B",why:"A VPN encrypts your traffic on shared/public networks."},
+    {q:"True or False: A VPN makes you completely anonymous online.",opts:["A) True","B) False"],correct:"B",why:"False — the VPN provider itself can still see your traffic."}
+  ],
+  game:{
+    type:"classify",
+    title:"Real or Evil Twin?",
+    prompt:"You're at a mall food court and see these five Wi-Fi networks. Sort each as Likely Legit or Suspicious.",
+    categories:["Likely Legit","Suspicious"],
+    items:[
+      {label:"'Centerpoint_Mall_Guest'", correct:"Likely Legit", why:"Matches a sensible official naming pattern."},
+      {label:"'FREE_WIFI_CLICK_HERE'", correct:"Suspicious", why:"Generic, urgent-sounding name designed to bait clicks."},
+      {label:"'Centerpoint_Mall_Guest_FREE'", correct:"Suspicious", why:"A near-copy of the real network name — a classic Evil Twin trick that fools people skimming quickly."},
+      {label:"'xfinitywifi'", correct:"Likely Legit", why:"Could be legitimate if you recognise the ISP — but always verify with staff."},
+      {label:"'Mall_Free_Internet_2.4GHz'", correct:"Suspicious", why:"Generic name with no clear owner."}
+    ],
+    afterNote:"When unsure, ask an employee for the official network name rather than guessing."
+  },
+  next:"Coming up in Module 7: Think Like a Hacker (Legally!) — how ethical hackers find vulnerabilities, how AI is changing the game, and how you can start practising today."
+},
+{
+  num:7, title:"Think Like a Hacker",
+  content:[
+    h1("He Found a Bug in Apple's System. He Was 14."),
+    p("In 2019, Grant Thompson, a 14-year-old from Arizona, discovered a significant vulnerability in Apple's Group FaceTime feature and reported it through his mother. Apple confirmed the flaw, which allowed eavesdropping on calls, fixed it in an emergency update, and compensated the family. They also provided an additional gift to fund the student's education."),
+    p("He was not a professional. He had not spent years in university. He was curious, he learned on his own, and he followed the right process. This is what ethical hacking looks like at its best — and you can start the same journey right now."),
+    h2("What Is Ethical Hacking?"),
+    p("Ethical hacking — also called penetration testing or pen testing — is the authorised practice of attacking a system to find security weaknesses before malicious hackers do. Companies, governments, and organisations hire ethical hackers because finding your own weaknesses is far better than having an attacker find them for you."),
+    p("The key word is authorised. The skills are identical to what a criminal uses. The difference is permission and intent. Without explicit, written permission, hacking someone else's system is illegal under Canada's Criminal Code — even if you find nothing and mean no harm."),
+    warn("Always get explicit written permission before testing any system you do not personally own. Practise on intentionally vulnerable platforms designed for learning — not on real websites or networks without permission."),
+    h2("What Is a Vulnerability?"),
+    p("A vulnerability is a flaw or weakness in software, hardware, or a process that an attacker can exploit to cause unintended behaviour — gaining access, stealing data, crashing systems, or escalating their privileges from regular user to administrator."),
+    p("Vulnerabilities are catalogued in the CVE (Common Vulnerabilities and Exposures) database. Each gets a unique ID (like CVE-2024-12345), a description, and a CVSS score from 0 to 10 rating its severity. Tracking CVEs relevant to your systems is a core part of cybersecurity operations."),
+    dyk("The first CVE was published in 1999. By 2024, there were over 240,000 CVEs in the database, and that number had climbed to over 275,405 CVEs recorded as of early 2025. More than 29,000 new ones were added in 2023 alone — roughly 80 per day. Not all of them get fixed."),
+    h2("How Vulnerabilities Are Found: Human Methods"),
+    ul([["Code Review: ","Developers and security engineers read through source code looking for mistakes — logic errors, insecure function calls, and missing input validation."],
+        ["Manual Penetration Testing: ","A skilled tester probes a system from the outside using the same tools and techniques an attacker would. Takes deep expertise but finds subtle issues that automated tools miss."],
+        ["Fuzzing: ","Automated tools bombard an application with random or malformed data to see how it reacts. Crashes and unexpected behaviour indicate potential vulnerabilities."],
+        ["Bug Bounty Programmes: ","Companies publicly invite researchers to find and responsibly report vulnerabilities in exchange for money. Google, Microsoft, and Shopify (based in Ottawa!) all run these programmes."]]),
+    story("Canadian Spotlight — Shopify Bug Bounty:","Ottawa-based Shopify, one of Canada's largest and most important tech companies, runs one of the most respected bug bounty programmes in the world through HackerOne. Researchers from around the world — including many Canadian students — submit vulnerability reports and can earn thousands of dollars per valid finding. Shopify invests heavily in security because millions of merchants worldwide trust them with payment data."),
+    rule(),
+    h2("How AI Is Transforming Vulnerability Discovery"),
+    p("Everything above describes how humans find vulnerabilities. Now add AI — and the pace becomes extraordinary."),
+    h3("What AI Can Now Do (2025-2026)"),
+    ul([["February 2026: ","Claude Opus 4.6 found 22 previously unknown vulnerabilities in Firefox — one of the world's most widely used and most heavily audited codebases."],
+        ["January 2026: ","An autonomous AI system discovered 12 new vulnerabilities in OpenSSL — the software that encrypts most of the internet's traffic — in a single session."],
+        ["DARPA AI Cyber Challenge: ","AI systems analysed over 54 million lines of code and found 54 unique vulnerabilities in a competition environment — work that would take human teams months."]]),
+    p("AI can read and understand code at a scale no human can match — millions of lines, in seconds, without getting tired. It spots patterns that human reviewers miss because they are too subtle or spread too widely across a large codebase."),
+    warn("The exploitation window has collapsed. Vulnerabilities that once took attackers weeks to weaponise are now being turned into working exploits within days of public disclosure — sometimes faster. VulnCheck, a company that tracks how quickly hackers exploit vulnerabilities, reported in early 2026 that 28% of critical vulnerabilities were being exploited within just 24 hours. This is why patching quickly is so critical (Module 5) and why AI-powered defences are becoming just as important as AI-powered attacks."),
+    h2("The Penetration Testing Process"),
+    p("A professional pen test follows a structured process:"),
+    ul([["1. Reconnaissance: ","Gather information about the target — public records, OSINT, social media (Module 4). Understanding the target before attacking it."],
+        ["2. Scanning: ","Use tools to identify open ports, running services, and potential vulnerabilities."],
+        ["3. Exploitation: ","Attempt to exploit identified vulnerabilities to gain access — with written permission."],
+        ["4. Post-Exploitation: ","Once access is gained, explore how far the attacker could get and what data they could reach."],
+        ["5. Reporting: ","Document everything: what was found, how it was exploited, and specific recommendations for fixing it. Often the most important deliverable."]]),
+    h2("Capture the Flag (CTF) Competitions — Your Training Ground"),
+    p("CTFs are cybersecurity competitions where players solve hacking puzzles to capture hidden 'flags' (usually a string of text like FLAG-welldone). They are legal, educational, and genuinely fun — and they are how many professionals built their skills long before their first job."),
+    p("Great starting platforms:"),
+    ul([["TryHackMe (tryhackme.com): ","Most beginner-friendly. Guided rooms that teach specific skills step by step. Perfect for total beginners."],
+        ["Hack The Box (hackthebox.com): ","More realistic and challenging. Work your way through a career path from beginner to advanced."],
+        ["PicoCTF (picoctf.org): ","Designed by Carnegie Mellon University specifically for high school students. Free and beginner-friendly."],
+        ["CTFtime.org: ","A calendar of upcoming CTF competitions worldwide. Many are team-based and open to high school students."]]),
+    info("Canadian CTF Opportunities:","CyberTitan runs specifically for Canadian high school students. The Canadian Collegiate Cyber Security Competition (CCSC) is open to post-secondary students. Participating in these — even without winning — is impressive on a university application or resume."),
+    h2("Responsible Disclosure: The Ethical Part"),
+    p("Finding a vulnerability is only half the job. Ethical hackers follow responsible disclosure: report the vulnerability privately to the affected organisation, give them a reasonable time to fix it (usually 90 days), and only publish details publicly after a patch is available. This protects users while holding companies accountable."),
+    p("Organisations that receive good responsible disclosure reports often credit researchers in their security advisories, sometimes pay bounties, and build lasting relationships with researchers who do this well. It is how reputations are built in this field."),
+    career("Penetration Tester","Tests systems for vulnerabilities on contract. High earning potential, lots of variety, and genuinely interesting work — you are essentially a legal spy."),
+    career("Bug Bounty Hunter","Works independently, finding vulnerabilities in companies' bounty programmes and earning rewards per valid finding. Some full-time hunters earn six figures working entirely from their laptops."),
+    career("Red Team Operator","Works inside a large organisation simulating realistic adversaries to test whether defenders can detect and stop them. One of the most prestigious roles in offensive security."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("Create a free account on TryHackMe (tryhackme.com) and start the Pre-Security learning path. It is designed for complete beginners and teaches fundamentals through interactive browser-based challenges — no special software needed. Many people working in cybersecurity today started exactly here.")
+  ],
+  quiz:[
+    {q:"What is the key difference between ethical hacking and criminal hacking?",opts:["A) The tools used","B) Authorisation and permission","C) The programming language","D) The time of day it happens"],correct:"B",why:"Ethical hackers have explicit authorisation; criminals don't."},
+    {q:"What is a CVE?",opts:["A) A type of malware","B) A catalogued, identified vulnerability with a unique ID number","C) A professional certification","D) A hacking competition"],correct:"B",why:"CVE = a catalogued vulnerability with a unique ID."},
+    {q:"What is 'responsible disclosure'?",opts:["A) Publishing a vulnerability online immediately","B) Reporting a vulnerability privately and giving time to fix it before going public","C) Selling a vulnerability to the highest bidder","D) Ignoring vulnerabilities you happen to find"],correct:"B",why:"Report privately first, give time to fix, then disclose."},
+    {q:"Which Canadian company runs a well-known bug bounty programme through HackerOne?",opts:["A) Tim Hortons","B) Shopify","C) Canadian Tire","D) Air Canada"],correct:"B",why:"Shopify (Ottawa) runs a well-respected bug bounty programme."},
+    {q:"What does CTF stand for in cybersecurity competitions?",opts:["A) Cyber Training Forum","B) Capture the Flag","C) Critical Threat Finder","D) Computer Test Format"],correct:"B",why:"CTF = Capture the Flag."}
+  ],
+  game:{
+    type:"decode",
+    title:"Mini CTF — Decode the Flag",
+    prompt:"Real CTFs often hide a 'flag' using a simple shift cipher (each letter is shifted a fixed number of places in the alphabet). Here is an encoded flag, shifted forward by 3 letters when it was created (A became D, B became E, and so on): 'JRRG MRE'. Shift each letter BACK by 3 and type what it says.",
+    answer:"GOOD JOB",
+    explanation:"Shifting each letter back by 3: J→G, R→O, R→O, G→D, space, M→J, R→O, E→B = 'GOOD JOB'. If you got it, you just performed real cryptanalysis — the same basic logic behind historical ciphers and still a foundational concept in modern cryptography."
+  },
+  next:"Coming up in Module 8: When AI Changed Everything — the story of Claude Mythos, the Fable 5 jailbreak, and why artificial intelligence has flipped the entire cybersecurity landscape."
+},
+{
+  num:8, title:"When AI Changed Everything",
+  content:[
+    h1("On April 7, 2026, an AI Became Too Dangerous to Release"),
+    p("Anthropic — an AI research company that built Claude — had built something extraordinary: an AI model called Claude Mythos that was better at cybersecurity tasks than almost any human expert. It could find software vulnerabilities, chain exploits together, and turn a small bug into a working attack faster than elite human researchers."),
+    p("Then they did not release it publicly."),
+    p("Instead, they locked it behind a vetted partner programme and used it defensively — racing to find and fix vulnerabilities in the world's most critical software before attackers could exploit them. This is the story of how AI changed cybersecurity forever — and what it means for you."),
+    h2("AI's Two Roles in Cybersecurity"),
+    p("Before the specifics, it is important to understand something: AI is a tool. Like a knife, it can cook dinner or cause harm — depending entirely on who is using it and why."),
+    ul([["For defenders: ","AI scans millions of lines of code for vulnerabilities, monitors network traffic for anomalies, detects malware based on behaviour, and responds to threats faster than any human team could."],
+        ["For attackers: ","AI writes flawless phishing emails, finds vulnerabilities in target systems automatically, generates working exploit code, and can operate 24/7 without rest."]]),
+    p("The same underlying technology powers both sides. This creates one of the most difficult ethical and policy challenges in computing history: how do you share powerful AI capabilities with the defenders who need them, without enabling the attackers who would misuse them?"),
+    rule(),
+    h2("Claude Mythos: The AI Too Dangerous to Release"),
+    h3("What Is It?"),
+    p("Claude Mythos is the most capable AI model built by Anthropic as of April 2026. It sits above the Claude Opus and Sonnet tiers in capability — and it is not publicly available. Here is what evaluations by the UK government's AI Safety Institute (AISI) found:"),
+    ul([["","Mythos can autonomously discover and chain together zero-day exploits — vulnerabilities unknown to the software's maker — across every major operating system and software stack."],
+        ["","On expert-level cybersecurity tasks that no AI could complete before April 2025, Mythos succeeds 73% of the time."],
+        ["","The time between a vulnerability being discovered and a working exploit being available — previously weeks or months — collapsed to hours when Mythos is involved."]]),
+    p("To put that 73% success rate in context: these are tasks requiring deep expertise, creative problem-solving, and knowledge spanning multiple technical domains simultaneously. Mythos is not just fast — it is operating at a level that genuinely challenges the best human security researchers."),
+    dyk("The UK's AI Safety Institute evaluates AI models for dangerous capabilities before they are released. Their Mythos evaluation was one of the first times a government body publicly confirmed that an AI model poses significant offensive cybersecurity risk. Canada established its own AI Safety Institute in 2024 to do similar work."),
+    h3("Project Glasswing: Using Power for Good"),
+    p("Rather than releasing Mythos publicly or shelving it entirely, Anthropic launched Project Glasswing — a defensive initiative partnering with some of the world's most critical technology organisations."),
+    p("Partners include AWS, Apple, Google, Microsoft, NVIDIA, CrowdStrike, and the Linux Foundation, among others. They are given carefully controlled access to Mythos, backed by $100 million in credits, specifically to:"),
+    ul([["",""+"Scan the world's most critical open-source software for vulnerabilities"],["","Fix those vulnerabilities before criminals find them"],["","Build defensive tools that use Mythos's capabilities to harden systems at scale"]]),
+    story("Why This Matters:","The Linux kernel runs the servers that power most of the internet. OpenSSL encrypts most web traffic. These codebases have millions of lines of code. AI that can scan them comprehensively and find the bugs humans missed could be transformative for global digital security — if used correctly. Project Glasswing is an attempt to do exactly that."),
+    rule(),
+    h2("The Fable 5 Jailbreak Incident"),
+    h3("Meet Fable 5"),
+    p("On June 9, 2026, Anthropic released Claude Fable 5 — the first publicly available model from the Mythos generation. Unlike the restricted Mythos, Fable 5 was designed for everyday public use. But it has powerful underlying capabilities, so it came with a safety layer."),
+    h3("How the Safety Layer Works"),
+    p("Fable 5 and its restricted twin, Mythos 5, share the same core AI model — think of it as the same brain with different rules. The difference is a set of safety classifiers — automatic filters that detect high-risk requests and either block them or redirect the AI to give a safer, more limited response."),
+    p("Categories that trigger the classifiers include: detailed cyberattack assistance, instructions for making weapons, and requests that could enable serious harm. When a query trips a classifier, Fable 5 either declines, gives a general educational answer, or silently switches to a less capable model."),
+    p("Think of it like a highly capable employee who has agreed to a strict professional code of conduct. The capability is there — the rules shape when and how it gets used."),
+    h3("What Happened"),
+    p("Shortly after Fable 5 launched, a security researcher known online as 'Pliny the Liberator' — someone with a track record of finding ways around AI safety restrictions — claimed to have bypassed the safety layer using a jailbreak technique."),
+    p("The methods claimed to have been used:"),
+    ul([["Unicode substitution and homoglyphs: ","Replacing normal letters with visually identical characters from other writing systems to fool the safety classifiers. The word might look the same to a human but be processed differently by the AI."],
+        ["Long-context framing: ","Burying a sensitive request deep within a very long conversation, where the safety classifier's attention might be diluted by the surrounding volume of content."],
+        ["Decomposition-recomposition: ","Breaking a dangerous request into many small, innocent-looking questions, then assembling the answers. Each question looks harmless individually. Together, they add up to something more sensitive."]]),
+    info("Anthropic's Response:","Anthropic reviewed the researcher's public post and said it does not demonstrate a true jailbreak of Fable 5's safety systems. Some outputs shown came from a different model, they said, and those that did come from Fable 5 contained only general information already publicly available. The debate continues in the security community."),
+    h3("Why This Matters"),
+    p("Whether or not this specific incident was a genuine jailbreak is almost beside the point. The broader issue is clear: as AI models become more capable, the gap between what they can do and what they should do becomes harder to manage. The techniques described above are real attack vectors that AI safety researchers take very seriously."),
+    p("Jailbreaking AI systems has become its own area of security research — with some people trying to exploit it and others building entire careers finding and fixing those weaknesses."),
+    rule(),
+    h2("Digital Sovereignty: Should Canada Build Its Own AI?"),
+    p("Here is the question Mythos and Fable 5 raise for Canada specifically: almost all of the most powerful AI in the world is built by a small number of American companies. If Canadian hospitals, banks, and government agencies depend entirely on foreign AI systems to defend themselves, what happens if access is ever restricted, prices spike, or the rules around that AI change without Canada having any say?"),
+    h3("What Is Digital Sovereignty?"),
+    p("Digital sovereignty means having the AI infrastructure, data storage, and decision-making power to run your own critical digital systems under your own country's control and laws — rather than depending entirely on companies based elsewhere. It does not mean cutting Canada off from the rest of the world. It means making sure Canada is not powerless if that connection is ever disrupted."),
+    h3("Canada's Answer: The AI for All Strategy"),
+    p("On June 4, 2026, the Government of Canada launched 'AI for All,' a national AI strategy built around three pillars: trust, opportunity, and sovereignty. Two of its commitments aim directly at building a 'sovereign AI foundation' in compute power, data, and talent:"),
+    ul([["",""+"850 megawatts of sovereign AI computing power by 2030, scaling toward 2.3 gigawatts — infrastructure built and operated under Canadian control and Canadian law."],
+        ["","A publicly owned supercomputer by 2031."],
+        ["","$700 million in affordable computing access set aside specifically for smaller Canadian companies, so sovereign AI capability is not only available to giant corporations."]]),
+    dyk("Major companies are already responding. Microsoft has pledged more than $7.5 billion over two years to build AI infrastructure in Canada, and Bell Canada partnered with SAP to deliver a Canadian-operated cloud solution. Even foreign companies see value in helping Canada build more capability on Canadian soil."),
+    h3("The Tension Worth Noticing"),
+    p("There is a genuine complexity here, and it connects directly to everything else in this module. Project Glasswing — the defensive initiative protecting the world's critical software — depends on Mythos, an American company's AI model. At the very same time, Canada is investing in its own sovereign AI so it depends less on exactly that kind of foreign technology. Both things can be true and reasonable simultaneously: international collaboration on AI safety today, while building independent national capability for tomorrow. Cybersecurity and technology policy rarely offer a single clean answer — usually just better and worse trade-offs, made by people who understand both sides."),
+    career("Sovereign Infrastructure Engineer","Builds and maintains the data centres, networks, and compute infrastructure that let Canadian organisations run AI and critical systems domestically rather than depending entirely on foreign cloud providers. A newly emerging role tied directly to Canada's national AI strategy."),
+    h3("The Hidden Cost: Why Sovereignty Keeps Leading Back to ID Checks"),
+    p("Look closely at sovereignty and security efforts happening right now, and a pattern shows up again and again: trying to control who can access something often ends up requiring a check on who everyone is. Bill C-34 (covered in Module 4) is one example — to keep anyone under 16 off a platform, the platform has to verify the age of every single user, which can mean uploading a government ID or a face scan."),
+    p("The same pattern showed up internationally in June 2026. The US government ordered Anthropic, the company that builds Claude, to cut off access to its most advanced AI models for foreign nationals — a national security and export-control decision, not a privacy one. The problem: an email address or billing country does not prove someone's actual citizenship. So Anthropic announced that, starting July 8, 2026, it can require a government ID, a live selfie, and a facial scan from Claude users — not because it wanted everyone's biometric data, but because verifying one group (foreign nationals) is only possible by checking everyone."),
+    p("That is the same logic behind Bill C-34's age-verification rule. Whether the goal is protecting kids or restricting foreign access to powerful technology, the practical result looks similar: building a system that holds identity documents and biometric data for an entire user base."),
+    h3("Why Holding This Data Is Risky"),
+    p("Right now, neither Bill C-34 nor Anthropic's new policy has published a clear answer to a basic question: how long will this ID and biometric data actually be kept, and exactly when must it be deleted? Without that locked down in advance, data tends to just sit there — and the longer it sits, the more it becomes a target."),
+    ul([["No fixed deletion deadline: ","a \"we'll figure out retention rules later\" approach means there is no hard clock forcing anyone to actually delete the data. This matters because limiting use (or storage limitation in the EU) — the rule that personal data should only be kept as long as it is actually needed — is already a fundamental principle in privacy laws around the world, including Canada's own PIPEDA."],
+        ["One giant target: ","a database holding millions of government IDs and face scans is exactly the kind of single point of failure hackers go looking for. In 2019, a biometric security company called Suprema left over a million people's fingerprints and facial records exposed in an unsecured database — a real precedent for what can go wrong."],
+        ["No \"reset\" option: ","if a password leaks, you change it. If your face or fingerprint leaks, you cannot get a new one. That makes biometric data breaches uniquely damaging."]]),
+    h3("How the EU Does It Differently"),
+    p("The European Union's privacy law, the GDPR, puts up hurdles specifically to slow this down. Before a company can collect something as sensitive as ID or biometric data, it generally needs a lawful basis (a specific legal reason allowed under the law, not just 'it seemed useful'), often a Data Protection Impact Assessment (a formal risk review, done in advance, for anything likely to pose a real risk to people's privacy), proportionality (the data collected has to match the actual problem being solved, not go further than necessary), and storage limitation (data cannot be kept any longer than necessary for the purpose it was collected for in the first place)."),
+    p("None of this stops sovereignty-driven ID checks from happening in the EU. But it forces companies and governments to justify them on paper, in advance, before collecting anyone's information — rather than rolling out identity verification first and sorting out the privacy questions afterward. And these rules have real teeth: companies that break them can face serious fines, which gives them a strong financial reason to take the requirements seriously rather than treat them as a checkbox."),
+    info("Think About It:","Bill C-34's age verification and Anthropic's ID checks for Claude users are both framed as protecting something important. Would either system have looked different if it had to pass an EU-style proportionality test first?"),
+    h2("What This Means for Your Future Career"),
+    ul([["Understanding AI is now essential: ","Attackers will use it. Your defensive tools will use it. You need to understand how it works, where it fails, and how to use it responsibly."],
+        ["Human judgment still matters: ","AI can find the vulnerability. It takes a human to understand the context, communicate the risk, and navigate the decisions around fixing it."],
+        ["New careers are emerging: ","AI red teaming, AI safety research, and machine learning security are brand-new fields that barely existed five years ago."]]),
+    career("AI Red Teamer","Attempts to find ways to misuse or jailbreak AI systems, then reports those findings so they can be fixed. Like penetration testing, but for AI models rather than computer systems. An entirely new career path."),
+    career("AI Safety Researcher","Studies how to make AI systems behave reliably and safely as they become more capable. Works at AI companies, governments, and universities. Strong demand globally and in Canada."),
+    career("ML Security Engineer","Protects AI and machine learning systems from attacks — including adversarial inputs designed to fool AI, model theft, and training data poisoning."),
+    career("Threat Intelligence Analyst (AI-focused)","Tracks how criminal groups and nation-states are incorporating AI into their attack toolkits."),
+    rule(),
+    h2("Try This Today (5 Minutes)"),
+    p("1) Search 'Project Glasswing Anthropic' to read more about how Mythos is being used defensively — several major news outlets have covered it."),
+    p("2) Search 'AI jailbreak research 2026' to see the academic and industry work happening around AI safety — an active and developing field."),
+    p("3) Visit the Canadian AI Safety Institute at aisi.ca to see what Canada is doing to govern AI development responsibly.")
+  ],
+  quiz:[
+    {q:"Why did Anthropic NOT release Claude Mythos to the public?",opts:["A) It was too expensive to run","B) Evaluations found it had dangerous offensive cybersecurity capabilities","C) It didn't work well","D) Other companies asked them not to"],correct:"B",why:"Evaluations found dangerous offensive capabilities."},
+    {q:"What is Project Glasswing?",opts:["A) A video game","B) A defensive initiative using Mythos to find and fix vulnerabilities in critical software","C) A new social media platform","D) A new AI safety law"],correct:"B",why:"It's a defensive vulnerability-fixing initiative."},
+    {q:"What techniques did the 'Pliny the Liberator' jailbreak claim use?",opts:["A) Physical hacking","B) Unicode substitution, long-context framing, and decomposition-recomposition","C) Stealing passwords","D) Social engineering phone calls"],correct:"B",why:"Those three techniques were claimed."},
+    {q:"What does 'digital sovereignty' mean in the context of Canada's AI strategy?",opts:["A) Banning all foreign technology","B) Having AI infrastructure and data under Canadian control and law, instead of depending entirely on foreign companies","C) A new tax on AI companies","D) Canada's right to use any AI for free"],correct:"B",why:"Domestic AI control instead of foreign dependence."},
+    {q:"What did Canada's 'AI for All' strategy commit to building by 2030?",opts:["A) A new social media platform","B) 850 megawatts of sovereign AI compute, scaling toward 2.3 gigawatts","C) A national password manager","D) Free Wi-Fi nationwide"],correct:"B",why:"850MW scaling toward 2.3GW by 2030."}
+  ],
+  game:{
+    type:"classify",
+    title:"Defender or Attacker?",
+    prompt:"Sort each AI use as mainly Defensive or Offensive in cybersecurity.",
+    categories:["Defensive","Offensive"],
+    items:[
+      {label:"An AI scans the Linux kernel for unknown bugs so they can be patched.", correct:"Defensive", why:"Finding bugs in order to fix them."},
+      {label:"An AI writes a perfectly personalised phishing email in seconds.", correct:"Offensive", why:"Enabling a scam."},
+      {label:"An AI monitors network traffic and flags unusual behaviour in real time.", correct:"Defensive", why:"Monitoring for threats."},
+      {label:"An AI automatically generates working exploit code for a newly found vulnerability.", correct:"Offensive", why:"Building an attack tool."},
+      {label:"An AI helps a company build its own sovereign cloud infrastructure.", correct:"Defensive", why:"Defensive/strategic — reducing dependence on outside systems."}
+    ],
+    afterNote:"Notice the AI technology itself is identical in each case — it's the intent and the user that make it defensive or offensive."
+  },
+  next:"Coming up in Module 9: Launch Your Cyber Career — Canadian competitions, certifications, employers, and your step-by-step plan to get started in the field."
+},
+{
+  num:9, title:"Launch Your Cyber Career",
+  content:[
+    h1("Canada Needs 25,000 More Cybersecurity Professionals. That Could Be You."),
+    p("The Information and Communications Technology Council (ICTC) projects a shortage of over 25,000 cybersecurity professionals in Canada by the mid-2020s. That number is growing. Every bank, hospital, utility, government agency, and tech company in this country needs people who can protect their systems — and they are actively struggling to find them."),
+    p("The good news: you do not need to wait until you graduate. You can start building real, marketable skills right now, for free, from anywhere in Canada."),
+    h2("Step 1: Build Your Foundation — Free Platforms That Actually Work"),
+    p("Before competitions or certifications, you need hands-on experience. These platforms are used by working professionals worldwide and are free to start:"),
+    ul([["TryHackMe (tryhackme.com): ","The most beginner-friendly hands-on security platform. Interactive, game-style rooms teach specific skills — networking, Linux, web security, cryptography. Start with the Pre-Security path. No setup required."],
+        ["Hack The Box (hackthebox.com): ","More realistic and challenging. Work through a structured curriculum from beginner to advanced using real-world-style systems."],
+        ["PicoCTF (picoctf.org): ","Designed by Carnegie Mellon University specifically for students. Free competitions and a practice archive of hundreds of challenges. Perfect for ages 13 and up."],
+        ["CyberStart (cyberstart.com): ","Game-based learning platform designed for students aged 13 and up. Supported by cyber agencies in multiple countries. Free base tier available."],
+        ["CCCS Learning Hub: ","Canada's own cybersecurity centre at cccs.gc.ca offers free online learning resources for Canadians. Worth bookmarking."]]),
+    h2("Step 2: Enter Canadian Competitions"),
+    p("Competitions develop your skills under pressure, build your network, and look excellent on post-secondary applications and resumes:"),
+    ul([["CyberTitan: ","Canada's premier cybersecurity competition for high school students, run by ITAC (Information Technology Association of Canada) and supported by the Government of Canada. Teams compete in operating system security challenges across regional and national rounds. Open to students across all provinces. Free to participate."],
+        ["Cyber Security Challenge Canada (CSC Canada): ","National competition focused on building Canada's cybersecurity talent pipeline. Check for student streams and your provincial chapter."],
+        ["Rogers Cybersecure Catalyst Competitions: ","Based at Toronto Metropolitan University, Rogers Cybersecure Catalyst runs cybersecurity skills competitions and bootcamps specifically aimed at building Canadian talent."],
+        ["National Cyber League (NCL): ","US-based but fully open to Canadian teams. Individual and team competitions in real-world security challenges. Produces a Scouting Report you can share with future employers."],
+        ["CTFtime.org: ","A global calendar of Capture the Flag competitions — many are team-based, online, and open to high school students at all skill levels."]]),
+    story("Tip From the Field:","Canadian cybersecurity employers — especially banks and government agencies — specifically look for CTF participation and competition results on resumes from recent graduates. It signals initiative, genuine interest, and practical problem-solving that courses alone cannot demonstrate."),
+    h2("Step 3: Earn Certifications"),
+    p("Certifications demonstrate verified knowledge and open doors. Here is a Canadian-focused roadmap:"),
+    h3("Start Here (Free or Near-Free)"),
+    ul([["ISC2 Certified in Cybersecurity (CC): ","ISC2 — the body behind the prestigious CISSP — offers a free entry-level certification and free self-study course. No experience required. Globally recognised and a great first credential."],
+        ["Google Cybersecurity Certificate (Coursera): ","Free to audit. Covers security operations, networking, Linux, and SIEM tools. Widely recognised by Canadian employers."],
+        ["Microsoft SC-900 (Security Fundamentals): ","Offers student pricing and is foundational for anyone interested in cloud security."]]),
+    h3("When You Are Ready to Invest"),
+    ul([["CompTIA Security+: ","The most widely recognised entry-level security certification in Canada and globally. Often required or preferred for government and financial sector roles. Available in French and English. Approximately $400-500 CAD to write, but widely subsidised through apprenticeship programmes."],
+        ["CompTIA Network+: ","A strong prerequisite for Security+ if you want a solid networking foundation first."],
+        ["EC-Council CEH (Certified Ethical Hacker): ","For those interested in offensive security. Industry-recognised and worth checking for student rates."]]),
+    h2("Step 4: Know the Canadian Landscape"),
+    h3("Government Employers"),
+    p("The Government of Canada is one of the largest employers of cybersecurity professionals in the country:"),
+    ul([["CSE (Communications Security Establishment): ","Canada's signals intelligence and cybersecurity agency, headquartered in Ottawa. Responsible for protecting government systems and producing national cybersecurity guidance. Equivalent to the UK's GCHQ or the US's NSA and CISA. Actively recruits students through co-op and internship programmes."],
+        ["RCMP — National Cybercrime Coordination Centre (NC3): ","Coordinates cybercrime investigations across Canada. Digital forensics investigators and cybercrime analysts work here."],
+        ["CSIS (Canadian Security Intelligence Service): ","Canada's domestic intelligence agency deals with cyber threats to national security."],
+        ["CBSA and DND: ","The Canada Border Services Agency and Department of National Defence both have significant cybersecurity teams."]]),
+    h3("Canadian Banks"),
+    p("Canada's Big Five banks — RBC, TD, Scotiabank, BMO, and CIBC — and credit unions like Desjardins invest enormously in cybersecurity and pay very well. Banking is one of the highest-paying sectors for security professionals in Canada. All run co-op programmes for university students."),
+    h3("Canadian Tech Companies"),
+    ul([["Shopify (Ottawa): ","One of Canada's most important tech companies and a leader in security culture. Runs a well-regarded bug bounty programme."],
+        ["BlackBerry (Waterloo): ","Yes, BlackBerry still exists — and has transformed into a cybersecurity company. Their Cylance AI security products are used worldwide."],
+        ["OpenText (Waterloo): ","A major enterprise software company with a large cybersecurity division."],
+        ["eSentire and Herjavec Group: ","Canadian-founded managed security service providers that operate globally and hire extensively from Canadian talent pools."]]),
+    h3("Telecoms"),
+    p("Bell, Rogers, Telus, and Videotron all have substantial internal cybersecurity teams and sell security services to businesses. Entry-level SOC analyst positions are commonly available here for graduates with the right certifications."),
+    h2("Step 5: Canadian Post-Secondary Pathways"),
+    ul([["University of Waterloo: ","World-famous for computer science and its co-op programme. The co-op system means you graduate with up to two years of paid work experience. Home to the Institute for Quantum Computing, a world leader in post-quantum cryptography research."],
+        ["Carleton University (Ottawa): ","Offers a dedicated cybersecurity programme, close proximity to government security agencies, and strong industry connections in the National Capital Region."],
+        ["University of Toronto: ","Large research university with significant security research activity and close ties to Toronto's tech and financial sector."],
+        ["Concordia University (Montreal): ","Strong cybersecurity programme in Canada's second-largest city, with French-language education options important for Quebec-based careers."],
+        ["University of New Brunswick: ","A long-time leader in cybersecurity education and research in Atlantic Canada."],
+        ["Ontario Colleges: ","Georgian College, Seneca, Humber, and others offer cybersecurity diploma programmes leading directly to employment, often more quickly and affordably than a university degree."]]),
+    info("Co-op and Apprenticeships:","The Canadian co-op system — especially at Waterloo but also at many other universities — is one of the best ways to enter cybersecurity. You alternate study and paid work terms, graduate with real experience, and often receive a job offer from a co-op employer before finishing your degree."),
+    h2("What to Expect: Canadian Salary Ranges"),
+    p("Approximate figures in Canadian dollars as of 2025-2026, varying by province, employer, and specialisation. Toronto, Ottawa, and Vancouver command the highest salaries:"),
+    ul([["Entry-level (SOC Analyst, Junior Pen Tester, Security Analyst): ","$55,000 - $80,000 CAD"],
+        ["Mid-level (Security Engineer, Threat Analyst, Senior SOC): ","$85,000 - $130,000 CAD"],
+        ["Senior and Specialist (Red Team Lead, CISO, Security Architect): ","$130,000 - $200,000+ CAD"],
+        ["Government positions (CSE, DND): ","Typically $65,000 - $120,000 CAD — somewhat lower than private sector, but with excellent benefits, pension, and job security."]]),
+    h2("The Skills That Actually Get You Hired"),
+    ul([["Curiosity: ","The professionals who advance are always asking how does this work and what happens if I try this. It is a mindset, not a skill — and you can cultivate it right now."],
+        ["Communication: ","You will need to explain complex risks to non-technical people — executives, politicians, and journalists. The ability to write clearly and speak confidently is genuinely rare in this field and enormously valued."],
+        ["Bilingualism: ","French-English bilingualism is a significant advantage for federal government positions and for any role in Quebec or the National Capital Region. If you are already bilingual, this is a real competitive edge."],
+        ["Ethics: ","Cybersecurity gives you knowledge that could be seriously misused. The field depends on trust. Being someone who does the right thing when no one is watching is not just a nice quality — it is a professional requirement."],
+        ["Persistence: ","Attackers only have to succeed once. Defenders have to be right every time. This is genuinely hard. The people who thrive find meaning in the mission and keep going when it is difficult."]]),
+    h2("A Note on AI and Your Career"),
+    p("As you have seen across these modules — especially Module 8 — AI is transforming cybersecurity fast. The professionals most in demand in 2026 and beyond will understand both traditional security and AI: how to use it, how to defend against it, and how to reason about its limitations. Starting to build that understanding now puts you ahead of people who wait."),
+    h2("Your 5-Step Launch Plan — Start This Week"),
+    p("1) Create a free TryHackMe account today and complete your first room this week. It does not matter which one — just start."),
+    p("2) Look up CyberTitan at itac.ca and note the registration dates for the coming school year. Talk to your school about entering a team."),
+    p("3) Sign up for the free ISC2 Certified in Cybersecurity course at isc2.org — no cost and no experience required."),
+    p("4) Set up a LinkedIn profile if you are 16 or older, use the headline 'Cybersecurity Student', and connect with five Canadian cybersecurity professionals. Most are happy to answer a thoughtful question from a student."),
+    p("5) Set a reminder to check CTFtime.org next month and find a beginner-friendly online competition to enter. Enter as a solo player if needed — the experience is what matters.")
+  ],
+  quiz:[
+    {q:"Roughly how many unfilled cybersecurity positions does Canada have, according to ICTC?",opts:["A) 1,000","B) 25,000+","C) 100,000","D) 500"],correct:"B",why:"Over 25,000 unfilled positions, and growing."},
+    {q:"What is CyberTitan?",opts:["A) A university","B) Canada's national high school cybersecurity competition","C) A government agency","D) An antivirus brand"],correct:"B",why:"Canada's national high school competition."},
+    {q:"Which free entry-level certification does ISC2 offer with no experience required?",opts:["A) CISSP","B) Certified in Cybersecurity (CC)","C) CEH","D) Security+"],correct:"B",why:"ISC2's CC is free with no experience required."},
+    {q:"Which Canadian agency is the national authority on cybersecurity, similar to the NSA or CISA in the US?",opts:["A) RCMP","B) CCCS (under the Communications Security Establishment)","C) CSIS","D) CBSA"],correct:"B",why:"CCCS, part of CSE, is Canada's national cyber authority."},
+    {q:"What advantage does bilingualism give Canadian cybersecurity job seekers?",opts:["A) An automatically higher starting salary","B) An edge for federal government roles and jobs in Quebec or the National Capital Region","C) Free certification exams","D) A guaranteed promotion"],correct:"B",why:"It's a real edge for federal/Quebec/NCR roles."}
+  ],
+  game:{
+    type:"order",
+    title:"Build Your Path",
+    prompt:"Here are five steps from this module's launch plan. Use the arrows to arrange them in the order that makes the most practical sense for someone starting today, then check your answer.",
+    items:[
+      "Sign up for the free ISC2 Certified in Cybersecurity course.",
+      "Create a TryHackMe account and complete your first room.",
+      "Set up a LinkedIn profile and connect with five Canadian cybersecurity professionals.",
+      "Check CTFtime.org and enter a beginner-friendly competition.",
+      "Look up CyberTitan registration dates and ask your school about entering a team."
+    ],
+    correctOrder:[1,0,4,2,3],
+    afterNote:"A reasonable order: start hands-on practice immediately since TryHackMe is free and needs no prior knowledge, then lock in a free recognised credential while you build skills, then check competition timing early since registration windows close, then build your professional network once you have something real to talk about, then enter a live competition once you have some foundation. There's no single perfect order — the key insight is that you can start the TryHackMe step today, for free, with zero experience."
+  },
+  finalNote:"You have just completed the full Cybersecurity Skills Training programme. Canada's security needs curious, skilled, and ethical professionals. That is you.",
+  next:null
+}
+];
+
+// ---------- render logic ----------
+let currentMod = 0;
+const quizState = {}; // {modNum: {qIndex: 'A'/'B'/...}}
+const gameRevealed = {};
+const completed = {};
+const subState = {}; // {modNum: currentSubtopicIndex}
+
+// Splits a module's content blocks into Introduction + one page per h2 subtopic.
+function splitSubtopics(content){
+  const topics = [];
+  let cur = null;
+  content.forEach(b=>{
+    if(b.t==='rule') return; // dividers no longer needed — each subtopic is its own page
+    if(b.t==='h2'){
+      if(cur) topics.push(cur);
+      cur = { title: b.x.replace(/<[^>]+>/g,''), blocks:[b] };
+    } else {
+      if(!cur) cur = { title:'Introduction', blocks:[] };
+      cur.blocks.push(b);
+    }
+  });
+  if(cur) topics.push(cur);
+  return topics;
+}
+
+// Full page list for a module: content subtopics, then Knowledge Check, then Game — each its own page.
+function getTopics(mod){
+  const topics = splitSubtopics(mod.content);
+  topics.push({ title:'Knowledge Check', quizPage:true, special:true });
+  topics.push({ title:'Game', gamePage:true, special:true });
+  return topics;
+}
+
+function renderSidebar(){
+  const list = document.getElementById('modlist');
+  list.innerHTML = '';
+  MODULES.forEach((m, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'modbtn' + (i===currentMod?' active':'') + (completed[m.num]?' done':'');
+    btn.innerHTML = '<span class="num">'+m.num+'</span><span>'+m.title+'</span>' + (completed[m.num]?'<span class="check">✓</span>':'');
+    btn.onclick = ()=>{ currentMod = i; if(subState[m.num]===undefined) subState[m.num]=0; renderAll(); window.scrollTo(0,0); };
+    list.appendChild(btn);
+
+    if(i===currentMod){
+      const topics = getTopics(m);
+      const subIdx = subState[m.num] || 0;
+      const nav = document.createElement('div');
+      nav.className = 'subnav';
+      topics.forEach((t,ti)=>{
+        const sbtn = document.createElement('button');
+        sbtn.className = 'subBtn' + (ti===subIdx?' active':'') + (t.special?' special':'');
+        sbtn.textContent = (ti+1)+'. '+t.title;
+        sbtn.onclick = (e)=>{ e.stopPropagation(); jumpSub(ti); };
+        nav.appendChild(sbtn);
+      });
+      list.appendChild(nav);
+    }
+  });
+  const pct = Math.round(100*Object.keys(completed).length/MODULES.length);
+  document.getElementById('overallPct').textContent = pct+'%';
+  document.getElementById('overallBar').style.width = pct+'%';
+}
+
+function blockHTML(b){
+  if(b.t==='h1') return '<h1 class="lh">'+b.x+'</h1>';
+  if(b.t==='h2') return '<h2 class="lh">'+b.x+'</h2>';
+  if(b.t==='h3') return '<h3 class="lh">'+b.x+'</h3>';
+  if(b.t==='p') return '<p class="lh">'+b.x+'</p>';
+  if(b.t==='rule') return '<hr class="rule">';
+  if(b.t==='ul'){
+    let s = '<ul class="lh">';
+    b.items.forEach(it=>{
+      s += '<li>'+(it[0]?'<strong>'+it[0]+'</strong>':'')+it[1]+'</li>';
+    });
+    s += '</ul>';
+    return s;
+  }
+  if(b.t==='box'){
+    const labelHTML = b.v==='career' ? '<div class="career-tag">'+b.l.replace('Career Spotlight — ','')+'</div><br>' : '<span class="lbl">'+b.l+'</span>';
+    return '<div class="box box-'+b.v+'">'+labelHTML+'<span class="body-text">'+b.x+'</span></div>';
+  }
+  return '';
+}
+
+function renderQuiz(mod){
+  const state = quizState[mod.num] || (quizState[mod.num]={});
+  let html = '<div id="quizSection"><h2 class="lh">🧠 Knowledge Check</h2><p class="lh">Try these on your own first — click an answer to see if you got it right.</p>';
+  mod.quiz.forEach((q,qi)=>{
+    const picked = state[qi];
+    html += '<div class="quizCard"><div class="qtext">'+(qi+1)+'. '+q.q+'</div>';
+    q.opts.forEach(opt=>{
+      const letter = opt.charAt(0);
+      let cls = 'opt';
+      if(picked){
+        if(letter===q.correct) cls += ' correct';
+        else if(letter===picked) cls += ' wrong';
+      }
+      html += '<button class="'+cls+'" '+(picked?'disabled':'')+' onclick="answerQuiz('+mod.num+','+qi+',\''+letter+'\')">'+opt+'</button>';
+    });
+    if(picked){
+      const ok = picked===q.correct;
+      html += '<div class="fb '+(ok?'ok':'no')+'">'+(ok?'✅ Correct! ':'❌ Not quite — the answer is '+q.correct+'. ')+q.why+'</div>';
+    }
+    html += '</div>';
+  });
+  const answered = Object.keys(state).length;
+  const correctCount = mod.quiz.filter((q,qi)=>state[qi]===q.correct).length;
+  html += '<div id="scoreBanner" style="display:'+(answered===mod.quiz.length?'block':'none')+'">🎉 You scored '+correctCount+' / '+mod.quiz.length+' on Module '+mod.num+'!</div>';
+  html += '</div>';
+  return html;
+}
+
+function renderGame(mod){
+  if(mod.game.type==='match') return renderMatchGame(mod);
+  if(mod.game.type==='classify') return renderClassifyGame(mod);
+  if(mod.game.type==='order') return renderOrderGame(mod);
+  if(mod.game.type==='decode') return renderDecodeGame(mod);
+  const revealed = gameRevealed[mod.num];
+  let html = '<div class="gameBox"><div class="glabel">🎮 Game Challenge</div><div class="gtitle">'+mod.game.title+'</div>';
+  html += '<p class="lh">'+mod.game.instructions+'</p>';
+  html += '<button class="revealBtn" onclick="toggleSolution('+mod.num+')">'+(revealed?'Hide Answer':'Check Your Answer')+'</button>';
+  html += '<div class="solution" id="sol-'+mod.num+'" style="display:'+(revealed?'block':'none')+'"><strong>Answer:</strong> '+mod.game.solution+'</div>';
+  html += '</div>';
+  return html;
+}
+
+const matchState = {}; // {modNum: {matched:{leftIdx:rightIdx}, selectedLeft:null, wrong:[li,ri]|null}}
+function getMatchState(modNum){
+  if(!matchState[modNum]) matchState[modNum] = { matched:{}, selectedLeft:null, wrong:null };
+  return matchState[modNum];
+}
+
+function renderMatchGame(mod){
+  const game = mod.game;
+  const st = getMatchState(mod.num);
+  const matchedCount = Object.keys(st.matched).length;
+  const allMatched = matchedCount === game.left.length;
+  let html = '<div class="gameBox"><div class="glabel">🎮 Game Challenge</div><div class="gtitle">'+game.title+'</div>';
+  html += '<p class="lh">'+game.prompt+'</p>';
+  html += '<div class="matchGrid"><div class="matchCol">';
+  game.left.forEach((label,i)=>{
+    const isMatched = st.matched.hasOwnProperty(i);
+    let cls = 'matchBtn';
+    if(isMatched) cls += ' matched';
+    else if(st.selectedLeft===i) cls += ' selected';
+    else if(st.wrong && st.wrong[0]===i) cls += ' wrong';
+    html += '<button class="'+cls+'" '+(isMatched?'disabled':'')+' onclick="pickLeft('+mod.num+','+i+')">'+label+'</button>';
+  });
+  html += '</div><div class="matchCol">';
+  game.right.forEach((label,ri)=>{
+    const isMatched = Object.values(st.matched).includes(ri);
+    let cls = 'matchBtn';
+    if(isMatched) cls += ' matched';
+    else if(st.wrong && st.wrong[1]===ri) cls += ' wrong';
+    html += '<button class="'+cls+'" '+(isMatched?'disabled':'')+' onclick="pickRight('+mod.num+','+ri+')">'+label+'</button>';
+  });
+  html += '</div></div>';
+  html += '<div class="matchProgress">'+matchedCount+' / '+game.left.length+' matched</div>';
+  if(allMatched){
+    html += '<div class="fb ok">🎉 You matched them all! '+(game.afterNote||'')+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function pickLeft(modNum, i){
+  const st = getMatchState(modNum);
+  if(st.matched.hasOwnProperty(i)) return;
+  st.selectedLeft = i;
+  st.wrong = null;
+  renderAll();
+}
+
+function pickRight(modNum, ri){
+  const st = getMatchState(modNum);
+  if(st.selectedLeft===null) return;
+  if(Object.values(st.matched).includes(ri)) return;
+  const mod = MODULES.find(m=>m.num===modNum);
+  const li = st.selectedLeft;
+  if(mod.game.correctMap[li] === ri){
+    st.matched[li] = ri;
+    st.selectedLeft = null;
+    st.wrong = null;
+    renderAll();
+  } else {
+    st.wrong = [li, ri];
+    st.selectedLeft = null;
+    renderAll();
+    setTimeout(()=>{ st.wrong=null; renderAll(); }, 700);
+  }
+}
+
+// ---------- classify widget (sort items into 2-3 category buckets) ----------
+const classifyState = {}; // {modNum: {itemIdx: pickedCategoryLabel}}
+function getClassifyState(modNum){
+  if(!classifyState[modNum]) classifyState[modNum] = {};
+  return classifyState[modNum];
+}
+function renderClassifyGame(mod){
+  const game = mod.game;
+  const st = getClassifyState(mod.num);
+  let html = '<div class="gameBox"><div class="glabel">🎮 Game Challenge</div><div class="gtitle">'+game.title+'</div>';
+  html += '<p class="lh">'+game.prompt+'</p>';
+  game.items.forEach((item,ii)=>{
+    const picked = st[ii];
+    html += '<div class="classifyCard"><div class="classifyLabel">'+(ii+1)+'. '+item.label+'</div><div class="classifyBtns">';
+    game.categories.forEach(cat=>{
+      let cls = 'catBtn';
+      if(picked){
+        if(cat===item.correct) cls += ' correct';
+        else if(cat===picked) cls += ' wrong';
+      }
+      html += '<button class="'+cls+'" '+(picked?'disabled':'')+' onclick="answerClassify('+mod.num+','+ii+',\''+cat+'\')">'+cat+'</button>';
+    });
+    html += '</div>';
+    if(picked){
+      const ok = picked===item.correct;
+      html += '<div class="fb '+(ok?'ok':'no')+'">'+(ok?'✅ Correct! ':'❌ Actually: '+item.correct+'. ')+item.why+'</div>';
+    }
+    html += '</div>';
+  });
+  const answeredCount = Object.keys(st).length;
+  if(answeredCount===game.items.length){
+    const correctCount = game.items.filter((item,ii)=>st[ii]===item.correct).length;
+    html += '<div class="fb ok" style="margin-top:6px;">🎉 Done! You correctly classified '+correctCount+' / '+game.items.length+'.'+(game.afterNote?' '+game.afterNote:'')+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function answerClassify(modNum, ii, cat){
+  const st = getClassifyState(modNum);
+  if(st[ii]) return;
+  st[ii] = cat;
+  renderAll();
+}
+
+// ---------- order widget (rank items into the correct sequence) ----------
+const orderState = {}; // {modNum: {order:[itemIdx...], checked:bool}}
+function getOrderState(mod){
+  if(!orderState[mod.num]) orderState[mod.num] = { order: mod.game.items.map((_,i)=>i), checked:false };
+  return orderState[mod.num];
+}
+function renderOrderGame(mod){
+  const game = mod.game;
+  const st = getOrderState(mod);
+  let html = '<div class="gameBox"><div class="glabel">🎮 Game Challenge</div><div class="gtitle">'+game.title+'</div>';
+  html += '<p class="lh">'+game.prompt+'</p>';
+  html += '<div class="orderList">';
+  st.order.forEach((itemIdx,pos)=>{
+    let cls = 'orderRow';
+    if(st.checked) cls += (game.correctOrder[pos]===itemIdx) ? ' correct' : ' wrong';
+    html += '<div class="'+cls+'"><span class="orderNum">'+(pos+1)+'</span><span class="orderText">'+game.items[itemIdx]+'</span><span class="orderArrows">';
+    html += '<button class="arrowBtn" '+(pos===0?'disabled':'')+' onclick="moveOrder('+mod.num+','+pos+',-1)">▲</button>';
+    html += '<button class="arrowBtn" '+(pos===st.order.length-1?'disabled':'')+' onclick="moveOrder('+mod.num+','+pos+',1)">▼</button>';
+    html += '</span></div>';
+  });
+  html += '</div>';
+  html += '<button class="revealBtn" onclick="checkOrder('+mod.num+')">Check My Order</button>';
+  if(st.checked){
+    const correctCount = st.order.filter((itemIdx,pos)=>game.correctOrder[pos]===itemIdx).length;
+    html += '<div class="fb '+(correctCount===st.order.length?'ok':'no')+'">'+(correctCount===st.order.length?'🎉 Perfect order! ':'You got '+correctCount+' / '+st.order.length+' positions right. ')+(game.afterNote||'')+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function moveOrder(modNum, pos, dir){
+  const mod = MODULES.find(m=>m.num===modNum);
+  const st = getOrderState(mod);
+  const newPos = pos+dir;
+  if(newPos<0 || newPos>=st.order.length) return;
+  const tmp = st.order[pos];
+  st.order[pos] = st.order[newPos];
+  st.order[newPos] = tmp;
+  st.checked = false;
+  renderAll();
+}
+function checkOrder(modNum){
+  const mod = MODULES.find(m=>m.num===modNum);
+  getOrderState(mod).checked = true;
+  renderAll();
+}
+
+// ---------- decode widget (type the decoded answer, check it) ----------
+const decodeState = {}; // {modNum: {guess:'', checked:bool}}
+function getDecodeState(modNum){
+  if(!decodeState[modNum]) decodeState[modNum] = { guess:'', checked:false };
+  return decodeState[modNum];
+}
+function normDecode(s){ return (s||'').trim().toUpperCase().replace(/\s+/g,' '); }
+function renderDecodeGame(mod){
+  const game = mod.game;
+  const st = getDecodeState(mod.num);
+  let html = '<div class="gameBox"><div class="glabel">🎮 Game Challenge</div><div class="gtitle">'+game.title+'</div>';
+  html += '<p class="lh">'+game.prompt+'</p>';
+  html += '<div class="decodeRow"><input type="text" class="decodeInput" id="decodeInput-'+mod.num+'" placeholder="Type the decoded message..." value="'+(st.guess||'').replace(/"/g,'&quot;')+'" oninput="updateDecodeGuess('+mod.num+',this.value)"><button class="revealBtn" onclick="checkDecode('+mod.num+')">Check Flag</button></div>';
+  if(st.checked){
+    const ok = normDecode(st.guess)===normDecode(game.answer);
+    html += '<div class="fb '+(ok?'ok':'no')+'">'+(ok?'🎉 Correct! '+game.explanation:'❌ Not quite — re-check the shift and try again.')+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function updateDecodeGuess(modNum, val){
+  getDecodeState(modNum).guess = val;
+}
+function checkDecode(modNum){
+  getDecodeState(modNum).checked = true;
+  renderAll();
+}
+
+function renderContent(){
+  const mod = MODULES[currentMod];
+  const topics = getTopics(mod);
+  if(subState[mod.num]===undefined) subState[mod.num] = 0;
+  const subIdx = Math.max(0, Math.min(topics.length-1, subState[mod.num]));
+  const topic = topics[subIdx];
+
+  let html = '<div class="badge">Module '+mod.num+' of '+MODULES.length+'</div>';
+  html += '<div class="modtitle">'+mod.title+'</div>';
+
+  html += '<div class="subtopicPage">';
+  if(topic.quizPage){
+    html += renderQuiz(mod);
+  } else if(topic.gamePage){
+    html += renderGame(mod);
+    if(mod.finalNote){
+      html += '<div class="box box-info" style="margin-top:22px;"><strong>'+mod.finalNote+'</strong></div>';
+    }
+    if(mod.next){
+      html += '<p class="lh" style="font-weight:700;margin-top:22px;">'+mod.next+'</p>';
+    }
+  } else {
+    topic.blocks.forEach(b=> html += blockHTML(b));
+  }
+  html += '</div>';
+
+  const atVeryStart = (currentMod===0 && subIdx===0);
+  const atVeryEnd = (currentMod===MODULES.length-1 && subIdx===topics.length-1);
+  html += '<div class="nextbar">';
+  html += '<button class="navbtn ghost" '+(atVeryStart?'disabled':'')+' onclick="goSub(-1)">← Previous</button>';
+  html += '<span class="pageOf">Page '+(subIdx+1)+' of '+topics.length+'</span>';
+  html += '<button class="navbtn" '+(atVeryEnd?'disabled':'')+' onclick="goSub(1)">Next →</button>';
+  html += '</div>';
+
+  document.getElementById('content').innerHTML = html;
+}
+
+function jumpSub(i){
+  const mod = MODULES[currentMod];
+  subState[mod.num] = i;
+  renderAll();
+  window.scrollTo(0,0);
+}
+
+function goSub(dir){
+  const mod = MODULES[currentMod];
+  const topics = getTopics(mod);
+  let idx = (subState[mod.num]||0) + dir;
+  if(idx < 0){
+    if(currentMod > 0){
+      currentMod -= 1;
+      const prevMod = MODULES[currentMod];
+      subState[prevMod.num] = getTopics(prevMod).length - 1;
+    }
+  } else if(idx >= topics.length){
+    if(currentMod < MODULES.length-1){
+      currentMod += 1;
+      subState[MODULES[currentMod].num] = 0;
+    }
+  } else {
+    subState[mod.num] = idx;
+  }
+  renderAll();
+  window.scrollTo(0,0);
+}
+
+function answerQuiz(modNum, qi, letter){
+  quizState[modNum][qi] = letter;
+  const mod = MODULES.find(m=>m.num===modNum);
+  const answered = Object.keys(quizState[modNum]).length;
+  if(answered===mod.quiz.length){
+    const correctCount = mod.quiz.filter((q,idx)=>quizState[modNum][idx]===q.correct).length;
+    if(correctCount===mod.quiz.length) completed[modNum]=true;
+  }
+  renderAll();
+}
+
+function toggleSolution(modNum){
+  gameRevealed[modNum] = !gameRevealed[modNum];
+  renderAll();
+}
+
+function renderAll(){
+  renderSidebar();
+  renderContent();
+}
+
+renderAll();
+</script>
+</body>
+</html>
